@@ -1,0 +1,106 @@
+/* Ficha de personagem: use junto com style.css.
+   Medidas calibradas pela imagem de referência (cartão de 772 px de largura). */
+
+/* ---------- Posição na página: ficha logo no topo ---------- */
+.char-page{align-content:start;place-items:start center;padding-top:1rem}
+
+/* ---------- Imagem vertical à esquerda + conteúdo à direita ---------- */
+.char-page .panel{width:min(100%,1100px)}
+.char-layout{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:20px;align-items:start}
+.char-img{margin:0;aspect-ratio:2/3;position:sticky;top:1rem;border-radius:12px;overflow:hidden;border:1px solid #1f2c44;background:linear-gradient(160deg,#0d1626,#05080f)}
+.char-img img{display:block;width:100%;height:100%;object-fit:cover}
+.char-info{min-width:0}
+@media(max-width:760px){
+  .char-layout{grid-template-columns:1fr}
+  .char-img{position:static;width:min(100%,280px);margin:0 auto}
+}
+
+/* ---------- Botões de navegação ---------- */
+.char-page .char-page__nav{margin:14px 0 0}
+.char-page .char-page__nav .btn{margin-top:0}
+
+/* ---------- Cartão azul-escuro ---------- */
+.char-page .ficha,
+.char-page .ficha *{text-align:left}
+.char-page .ficha{background:#0d1626;border:1px solid #1f2c44;border-radius:12px;padding:10px 14px 14px;margin-bottom:14px;line-height:1}
+.char-page .ficha__top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:22px;font-size:12px;font-weight:600;line-height:16px;letter-spacing:.03em;text-transform:uppercase;color:#8fa3c4}
+.char-page .ficha__badge{background:#12302b;color:#8fe3c6;padding:3px 10px;border-radius:999px;font-size:11px;line-height:16px;white-space:nowrap}
+.char-page .ficha p{margin:0}
+.char-page .ficha .ficha__arq{margin-top:14px;font-size:12px;line-height:16px;text-transform:uppercase;color:#8fa3c4}
+.char-page .ficha h1.section-title{margin:24px 0 0;font-family:inherit;font-size:24px;line-height:30px;font-weight:600;letter-spacing:0;text-transform:uppercase;text-shadow:none;color:#e8edf6}
+.char-page .ficha .ficha__lin{margin-top:12px;padding-bottom:20px;border-bottom:1px solid #1f2c44;font-size:12px;line-height:16px;text-transform:uppercase;color:#8fa3c4}
+.char-page .ficha__grid{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;row-gap:14px;margin:20px 0 0}
+.char-page .ficha__grid dt{margin:0 0 2px;font-size:12px;line-height:16px;text-transform:uppercase;color:#8fa3c4}
+.char-page .ficha__grid dd{margin:0;font-size:16px;line-height:22px;font-weight:600;text-transform:uppercase;color:#e8edf6}
+
+/* ---------- Blocos pretos ---------- */
+.char-page .bloco,
+.char-page .bloco *{text-align:left}
+.char-page .bloco{background:#000;border:1px solid #1f2c44;border-radius:12px;padding:14px;margin-bottom:14px}
+.bloco h2{font-family:inherit;font-size:13px;line-height:16px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px;color:#e8edf6}
+.char-page .bloco p{line-height:1.7;margin:0 0 12px}
+.char-page .bloco p:last-child{margin-bottom:0}
+.bloco ul{margin:0;padding-left:22px;line-height:1.7}
+.bloco__mbti{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bloco__mbti strong{font-size:26px;line-height:1.2;color:#7fa6d6}
+.bloco__tag{background:#101a2b;border:1px solid #1f2c44;border-radius:999px;padding:5px 12px;font-size:11px;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- Blocos extras: limitações, registros adicionais, selo no título (Nix) ---------- */
+.bloco__head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.bloco__head h2{margin:0}
+.bloco__sub{margin:22px 0 0 18px}
+.bloco h3{font-family:inherit;font-size:13px;line-height:16px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px;color:#e8edf6}
+.bloco__item{display:flex;gap:10px;align-items:flex-start}
+.bloco__item p,.bloco__item div p{margin:0}
+.bloco__icon{flex:none;width:18px;height:18px;margin-top:5px;color:#cfd8e8}
+.bloco__item-t{display:block;font-size:15px;line-height:28px;font-weight:600;color:#e8edf6}
+.bloco__item + .bloco__item{margin-top:16px}
+
+@media(max-width:520px){.char-page .ficha__grid{grid-template-columns:1fr}}
+
+.bloco__mbtiv{
+color: rgb(149, 187, 84);
+display:flex;justify-content:space-between;align-items:center;gap:10px 
+
+
+}
+.bloco__mbtiv strong{
+font-size:26px;line-height:1.2;
+
+}
+
+.bloco__mbtia{
+color: rgb(93, 149, 255);
+display:flex;justify-content:space-between;align-items:center;gap:10px 
+
+
+}
+.bloco__mbtia strong{
+font-size:26px;line-height:1.2;
+
+}
+
+.bloco__mbtiy{
+color: rgb(255, 244, 87);
+display:flex;justify-content:space-between;align-items:center;gap:10px 
+
+
+}
+.bloco__mbtiy strong{
+font-size:26px;line-height:1.2;
+
+}
+
+.bloco__mbtir{
+color: rgb(239, 120, 255);
+display:flex;justify-content:space-between;align-items:center;gap:10px 
+
+
+}
+.bloco__mbtir strong{
+font-size:26px;line-height:1.2;
+
+}
+
+#fx-canvas{z-index:0}
+.char-page{position:relative;z-index:1}

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADONIS</title>
+  <meta name="description" content="ADONIS: um livro ambientado em Stellia, na galáxia de Andrômeda. Conheça o mundo, os personagens e compre na Amazon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Megrim&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+<body>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header" id="topo">
+    <a class="brand" href="#topo" aria-label="ADONIS – início">
+      <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 L22 3 L15 21 L11 14 Z" fill="currentColor"/></svg>
+      AOI ARAGON
+    </a>
+    <nav class="nav" id="nav" aria-label="Menu principal">
+      <a href="#mundo">WORLDBUILDING</a>
+       <a href="#personagens">Personagens</a>
+       <a href="#autora">Autora</a>
+       <a href="#editora">Editora</a>
+       <a href="#projetos">Em breve</a>
+      
+      
+    </nav>
+    <div class="header__actions">
+      <button class="btn btn--ghost btn--small" id="btn-login" type="button">Entrar</button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO (nave + vagalumes) ============ -->
+    <section class="hero" id="inicio" data-fx="fireflies">
+      <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="hero__skyline" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__hello">Bem-vindo, tripulante</p>
+        <h1 class="hero__title">ADONIS</h1>
+        <p class="hero__subtitle">Siga os vagalumes…</p>
+        
+      </div>
+      <!-- Nave atravessando o céu -->
+     
+    </section>
+
+   
+    <!-- ============ WORLDBUILDING (sem mapa) ============ -->
+    <section class="section section--split" id="mundo" >
+      <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="tech-title"><span>Mundo</span></div>
+        <p class="world__intro">Localizado na galáxia de Andrômeda, Stellia é um planeta vasto, habitado por inúmeras raças, culturas e civilizações, divididas entre regiões e plataformas.<br>
+
+Aos seis melis de vida, seus habitantes despertam habilidades especiais, concedidas pelos deuses,  alquimia, bruxaria ou práticas envoltas pelo desconhecido. Dons que influenciam destinos, posições e o equilíbrio entre os povos.<br>
+
+Através de tecnologias extraordinárias, mistérios antigos e mundos desconhecidos, Stellia é um lugar onde o impossível ganha forma e o futuro está sempre em transformação.<br>
+
+EM UM LUGAR ONDE O DESTINO PARECE INEVITÁVEL, A MAIOR DE TODAS AS PERGUNTAS PERMANECE: <span class="vid">PARA ONDE FORAM OS VAGALUMES?</span>  </p>
+
+        <!-- 4 caixas de imagem; cada uma tem um botão que abre a aba correspondente em mundo.html -->
+        <ul class="world-grid">
+          <li class="world-card">
+            <div class="world-card__img world-card__img--1"><!-- imagem: public/img/mundo-historia.jpg --></div>
+            
+            <a class="btn--worldd" href="mundo.html#historia">A história de Stellia</a>
+          </li>
+          <li class="world-card">
+            <div class="world-card__img world-card__img--2"><!-- imagem: public/img/mundo-governo.jpg --></div>
+            
+            <a class="btn--worldd" href="mundo.html#governo">Governo e política</a>
+          </li>
+          <li class="world-card">
+            <div class="world-card__img world-card__img--3"><!-- imagem: public/img/mundo-civilizacoes.jpg --></div>
+          
+            <a class="btn--worldd" href="mundo.html#civilizacoes">Civilizações e cultura</a>
+          </li>
+          <li class="world-card">
+            <div class="world-card__img world-card__img--4"><!-- imagem: public/img/mundo-infos.jpg --></div>
+           
+            <a class="btn--worldd" href="mundo.html#infos">Infos adicionais</a>
+          </li>
+        </ul>
+      </div>
+      <div class="buy">
+            <!-- Troque o href pelo link do livro na Amazon -->
+            <a class="btn btn--amazon" href="https://www.amazon.com.br/" target="_blank" rel="noopener noreferrer">Comprar na Amazon</a>
+           
+          </div>
+      <svg class="ship ship--b" viewBox="0 0 120 40" aria-hidden="true">
+        <path d="M2 20 L40 8 L100 14 L118 20 L100 26 L40 32 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="108" cy="20" r="2" fill="currentColor"/>
+      </svg>
+    </section>
+<!-- ============ PERSONAGENS (carrossel com setas) ============ -->
+    <section class="hero" id="personagens" data-fx="fireflies">
+      <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="tech-title tech-title--left"><span>Conheça os personagens</span></div>
+
+        <div class="carousel" id="carousel">
+          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Personagens anteriores">‹</button>
+
+          <!-- Cole no index.html, substituindo todo o <ul class="carousel__track"> -->
+<ul class="carousel__track" id="carousel-track">
+      <li class="char">
+        <a class="char__link" href="personagens\nico.html">
+          <div class="char__frame"><img src="C:\Users\Pedro\Downloads\adonis\public\img\personagens\nico.jpeg" alt="Nix Argyros" loading="lazy"></div>
+          <span>Nicolae d'Angelo</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/nix.html">
+          <div class="char__frame"><img src="C:\Users\Pedro\Downloads\adonis\public\img\personagens\nix.png" alt="Luthien Dominic" loading="lazy"></div>
+          <span>Nix <br> argyros</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/luthien.html">
+          <div class="char__frame"><img src="img/personagens/luthien.png" alt="Zoé Drakos" loading="lazy"></div>
+          <span>Lúthien<br> Dominic</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/zoe.html">
+          <div class="char__frame"><img src="img/personagens/ZOÉ.png" alt="Haruto Kimura" loading="lazy"></div>
+          <span>Zoé<br> Drakos</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/haruto.html">
+          <div class="char__frame"><img src="img/personagens/HARUTO.png" alt="Petros D&#x27;Angelo" loading="lazy"></div>
+          <span>Haruto<br> Kimura</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/petros.html">
+          <div class="char__frame"><img src="img/personagens/PETROS E DAMIEN.png" alt="Damien D&#x27;Angelo" loading="lazy"></div>
+          <span>Petros <br>D'Angelo</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/damien.html">
+          <div class="char__frame"><img src="img/personagens/DAMIEN.png" alt="Babus" loading="lazy"></div>
+          <span>damien<br> d'angelo</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/babus.html">
+          <div class="char__frame"><img src="img/personagens/BABUS.jpeg" alt="Kallisto Eliades" loading="lazy"></div>
+          <span>babus</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/zenon.html">
+          <div class="char__frame"><img src="img/personagens/LYRAIN.jpg.jpeg" alt="Zenon Eliades" loading="lazy"></div>
+          <span>lyrain</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/kallisto.html">
+          <div class="char__frame"><img src="img/personagens/calisto.png" alt="Eirene Eliades" loading="lazy"></div>
+          <span>kallisto<br> eliades</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/zenon.html">
+          <div class="char__frame"><img src="img/personagens/zenon.png" alt="Lyrain" loading="lazy"></div>
+          <span>zenon<br> eliades</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/eirene.html">
+          <div class="char__frame"><img src="img/personagens/irene.png" alt="White Fox" loading="lazy"></div>
+          <span>eirene<br> eliades</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/whitefox.html">
+          <div class="char__frame"><img src="img/personagens/whitefox.png" alt="Eskhar" loading="lazy"></div>
+          <span>white<br> fox</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/mephisto.html">
+          <div class="char__frame"><img src="img/personagens/mephisto.png" alt="Baco" loading="lazy"></div>
+          <span>mephisto<br> l. pheles</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/evadne.html">
+          <div class="char__frame"><img src="img/personagens/evadne.png" alt="Mephisto Lucius P." loading="lazy"></div>
+          <span>evadne<br> l. pheles</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/theodoros.html">
+          <div class="char__frame"><img src="img/personagens/theodor.png" alt="Evadne Lucius P." loading="lazy"></div>
+          <span>theodoros<br> megalos</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/kai.html">
+          <div class="char__frame"><img src="img/personagens/KAELOR.jpg.jpeg" alt="Theodoros Megalos" loading="lazy"></div>
+          <span>kaelor</span>
+        </a>
+      </li>
+      <li class="char">
+        <a class="char__link" href="personagens/chiyo.html">
+          <div class="char__frame"><img src="img/personagens/chyio.jpeg" alt="Chrysanthe Stratiou" loading="lazy"></div>
+          <span>chiyo <br>suzuki</span>
+        </a>
+      </li>
+      
+</ul>
+
+          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Próximos personagens">›</button>
+        </div>
+      </div>
+    </section>
+ <!-- ============ AUTORA ============ -->
+    <section class="section section--split" id="autora" data-fx="fireflies">
+      <div class="container split split--reverse">
+        <div class="portrait" role="img" aria-label="Espaço para a foto da autora">
+          <!-- Foto em: public/img/autora.jpg -->
+          <span class="placeholder-label">Foto da autora</span>
+        </div>
+        <div class="split__text">
+          <h2 class="section-title">A autora</h2>
+          <p class="lead">Aoi Aragon</p>
+          <p>Escreva aqui a biografia da autora: de onde vem, o que a inspirou a criar Stellia e onde encontrá-la nas redes sociais.</p>
+          <ul class="social">
+            <li><a href="#" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="#" rel="noopener noreferrer">Wattpad</a></li>
+            <li><a href="#" rel="noopener noreferrer">E-mail</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDITORA ============ -->
+    <section class="section" id="editora" data-fx="fireflies">
+      <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="container publisher">
+        <div class="publisher__logo" role="img" aria-label="Espaço para a logo da editora"><span class="placeholder-label">Logo da editora</span></div>
+        <div>
+          <h2 class="section-title">A editora</h2>
+          <p>Apresente a editora responsável pelo livro: história, missão, outros títulos do catálogo e contato para imprensa.</p>
+          <a class="btn btn--ghost" href="#" rel="noopener noreferrer">Visitar o site da editora</a>
+        </div>
+      </div>
+    </section>
+
+  
+
+ 
+  
+    <!-- ============ PRÓXIMOS PROJETOS ============ -->
+    <section class="section" id="projetos" >
+      <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="container">
+        <h2 class="section-title">Próximos projetos</h2>
+        <p class="section-sub">Novas histórias estão a caminho.</p>
+        <ul class="soon-grid">
+          <li class="soon-card"><div class="soon-card__img"></div><h3>Projeto 1</h3><span class="badge">Em breve</span></li>
+          <li class="soon-card"><div class="soon-card__img"></div><h3>Projeto 2</h3><span class="badge">Em breve</span></li>
+          <li class="soon-card"><div class="soon-card__img"></div><h3>Projeto 3</h3><span class="badge">Em breve</span></li>
+        </ul>
+      </div>
+    </section>
+     <!-- ============ O LIVRO + COMPRA ============ -->
+    <section class="section" id="livro" >
+      <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="container split">
+        <div class="book-cover" role="img" aria-label="Espaço para a capa do livro ADONIS">
+          <!-- Coloque a capa em: public/img/capa.jpg -->
+          <span class="placeholder-label">Capa do livro</span>
+        </div>
+        <div class="split__text">
+          <h2 class="section-title">Sobre o livro</h2>
+          <p class="lead">ADONIS acompanha uma tripulação em Stellia, planeta da galáxia de Andrômeda onde quase todos nascem com habilidades herdadas de deuses.</p>
+          <p>Substitua este texto pela sinopse oficial. Aqui cabem o gênero, a classificação indicativa e uma frase de gancho.</p>
+          <ul class="book-facts">
+            <li><strong>Gênero</strong> Ficção científica e fantasia</li>
+            <li><strong>Páginas</strong> 000</li>
+            <li><strong>Formato</strong> Físico e e-book</li>
+            <li><strong>Editora</strong> Nome da editora</li>
+          </ul>
+          
+        </div>
+      </div>
+      </main>
+       <footer class="site-footer">
+    <p>© <span id="ano">2026</span> ADONIS. Todos os direitos reservados.</p>
+    <a href="#topo">Voltar ao topo</a>
+  </footer>
+    </section>
+
+
+  
+
+   
+  <!-- ============ MODAL DE LOGIN / CADASTRO ============ -->
+  <div class="modal" id="auth-modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal__close" type="button" data-close aria-label="Fechar">×</button>
+      <h2 id="auth-title">Entrar</h2>
+
+      <form class="auth-form" id="form-login" novalidate>
+        <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+        <label>Senha <input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Entrar</button>
+        <p class="auth-switch">Ainda não tem conta? <button type="button" class="link" data-switch="register">Criar conta</button></p>
+      </form>
+
+      <form class="auth-form" id="form-register" hidden novalidate>
+        <label>Nome <input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+        <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+        <label>Senha <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+          <small>Mínimo de 8 caracteres, com letras e números.</small></label>
+        <button class="btn" type="submit">Criar conta</button>
+        <p class="auth-switch">Já tem conta? <button type="button" class="link" data-switch="login">Entrar</button></p>
+      </form>
+
+      <p class="auth-msg" id="auth-msg" role="alert"></p>
+    </div>
+  </div>
+
+</body>
+</html>

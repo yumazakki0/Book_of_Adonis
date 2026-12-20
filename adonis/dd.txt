@@ -1,0 +1,6 @@
+t(circle, #fff 0 20%, var(--c-glow) 40%, transparent 70%);
+  box-shadow: 0 0 30px 10px rgba(110, 231, 208, .5);
+   #6ee7d0;
+
+   190, 255, 235, ${glow})`);
+          g.addColorStop(.3, `rgba(110, 231, 208,
