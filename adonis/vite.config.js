@@ -22,7 +22,7 @@ function collectHtmlFiles(directory) {
 }
 
 module.exports = defineConfig({
-  base: '/Book_of_Adonis/',
+  base: process.env.VITE_BASE_PATH || '/',
   root: publicDir,
   publicDir,
   build: {

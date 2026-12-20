@@ -1,0 +1,6 @@
+{
+  "installCommand": "cd adonis && npm ci",
+  "buildCommand": "cd adonis && npm run build",
+  "outputDirectory": "adonis/dist",
+  "framework": "vite"
+}
