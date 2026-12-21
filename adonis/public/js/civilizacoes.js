@@ -170,7 +170,7 @@
 
     const layout = el('div', 'civ__layout');
 
-    // Arte à esquerda (fica fixa enquanto o texto rola)
+    // Arte à esquerda
     const arte = el('figure', 'civ__art');
     const mArte = media(caminho(c, 'arte', 'jpg'), 'civ__art-media');
     if (mArte) arte.appendChild(mArte);
@@ -188,7 +188,7 @@
     head.appendChild(side);
 
     // Dados gerais
-    const info = card('civ__info', 'Dados gerais');
+    const info = card('civ__info');
     c.dados.forEach(([ic, k, v]) => {
       const row = el('div', 'civ__row');
       row.appendChild(icon(ic));
@@ -210,9 +210,13 @@
 
     // História e cultura (texto completo, direto na página)
     const hist = card('civ__hist', 'História');
-    paragrafos(hist, c.historia);
+    const histTexto = el('div', 'civ__text');
+    paragrafos(histTexto, c.historia);
+    hist.appendChild(histTexto);
     const cult = card('civ__cult', 'Cultura e costumes');
-    paragrafos(cult, c.cultura);
+    const cultTexto = el('div', 'civ__text');
+    paragrafos(cultTexto, c.cultura);
+    cult.appendChild(cultTexto);
 
     layout.append(arte, head, info, loc, hist, cult);
 
