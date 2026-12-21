@@ -1,25 +1,55 @@
 /* ==========================================================================
    ADONIS – civilizacoes.js
    Visualizador de civilizações (aba "Civilizações e cultura" do mundo.html).
-   Para adicionar uma civilização: copie um objeto da lista CIVILIZACOES e preencha.
+
+   COMO ADICIONAR UMA CIVILIZAÇÃO
+   1. Copie o modelo comentado logo abaixo, cole dentro da lista CIVILIZACOES e preencha os textos.
+   2. Escolha um "slug": o nome da civilização em minúsculas, sem acento, com hífen (ex.: 'plataforma-leste').
+   3. Salve as imagens ou vídeos na pasta img/civilizacoes/ com estes nomes
+      (o site encontra sozinho, sem você mexer em mais nada):
+
+        <slug>-fundo.jpg    fundo da página inteira da civilização (ou <slug>-fundo.mp4 / .webm para vídeo)
+        <slug>-arte.jpg     imagem grande à esquerda            (ou <slug>-arte.mp4 / .webm)
+        <slug>-simbolo.png  símbolo ao lado do título
+        <slug>-globo.png    globo/mapa redondo da localização
+
+   Arquivo que não existir simplesmente não aparece (sem erro).
+   Para usar VÍDEO, escreva a extensão no campo: fundo: 'img/civilizacoes/<slug>-fundo.mp4'
    ========================================================================== */
 (() => {
   'use strict';
 
-  /* ---------- DADOS ----------
-     fundo / arte: { tipo: 'imagem' | 'video', src: '...', poster: '...' (só vídeo) }
-       fundo = fundo da página inteira da civilização · arte = painel grande à esquerda
-     Pode deixar fundo, arte, simbolo, globo ou cidades de fora: o que faltar simplesmente não aparece. */
+  /* ---------- MODELO PARA COPIAR ----------
+    {
+      slug: 'nome-da-civilizacao',
+      nome: 'Nome da Civilização',
+      subtitulo: 'Registro geopolítico • Stellia',
+      selo: 'Registro ativo',
+      frase: '',                         // opcional: frase em itálico no canto
+      // fundo: 'img/civilizacoes/nome-da-civilizacao-fundo.mp4',   // só se quiser VÍDEO ou outro caminho
+      // arte:  'img/civilizacoes/nome-da-civilizacao-arte.mp4',
+      cidades: [],                       // opcional: ['Cidade 1', 'Cidade 2']
+      dados: [
+        ['especie', 'Espécie predominante', ''],
+        ['outras',  'Outras espécies', ''],
+        ['governo', 'Governo', ''],
+        ['sede',    'Administração', ''],
+        ['povo',    'População', ''],
+      ],
+      localizacao: ['Parágrafo 1.', 'Parágrafo 2.'],
+      historia:    ['Parágrafo 1.', 'Parágrafo 2.'],
+      cultura:     ['Parágrafo 1.', 'Parágrafo 2.'],
+    },
+  -------------------------------------------- */
+
+  /* ---------- DADOS ---------- */
   const CIVILIZACOES = [
     {
+      slug: 'plataforma-central',
       nome: 'Plataforma Central',
       subtitulo: 'Registro geopolítico • Stellia',
       selo: 'Registro ativo',
       frase: '',
-      simbolo: 'img/civilizacoes/plataforma-central-simbolo.png',
-      fundo: { tipo: 'imagem', src: 'img/civilizacoes/plataforma-central-fundo.jpg' },
-      arte:  { tipo: 'imagem', src: 'img/civilizacoes/plataforma-central-arte.jpg' },
-      globo: 'img/civilizacoes/plataforma-central-globo.png',
       cidades: [],
       dados: [
         ['especie', 'Espécie predominante', 'Stellians'],
@@ -75,22 +105,26 @@
     return s;
   };
 
-  // Imagem ou vídeo; se o arquivo não existir, o elemento some e fica só o fundo padrão.
-  const media = (cfg, cls) => {
-    if (!cfg || !cfg.src) return null;
+  /* Caminhos automáticos a partir do slug: se você não escrever fundo/arte/simbolo/globo,
+     o site procura img/civilizacoes/<slug>-fundo.jpg etc. */
+  const PASTA = 'img/civilizacoes/';
+  const caminho = (c, campo, ext) => c[campo] || `${PASTA}${c.slug}-${campo}.${ext}`;
+
+  // Imagem ou vídeo (detecta pela extensão); se o arquivo não existir, o elemento some.
+  const VIDEO_RE = /\.(mp4|webm|ogv)(\?.*)?$/i;
+  const media = (src, cls) => {
+    if (!src) return null;
     let m;
-    if (cfg.tipo === 'video') {
+    if (VIDEO_RE.test(src)) {
       m = document.createElement('video');
       m.muted = true; m.loop = true; m.playsInline = true; m.autoplay = !reduceMotion;
       m.setAttribute('muted', ''); m.setAttribute('playsinline', '');
-      if (cfg.poster) m.poster = cfg.poster;
-      m.src = cfg.src;
-      m.addEventListener('error', () => m.remove());
+      m.src = src;
     } else {
       m = document.createElement('img');
-      m.alt = ''; m.loading = 'lazy'; m.src = cfg.src;
-      m.addEventListener('error', () => m.remove());
+      m.alt = ''; m.loading = 'lazy'; m.src = src;
     }
+    m.addEventListener('error', () => m.remove());
     m.className = cls;
     return m;
   };
@@ -100,90 +134,18 @@
     if (titulo) s.appendChild(el('h4', 'civ__h', titulo));
     return s;
   };
-
-  /* ---------- JANELA "VER MAIS" ---------- */
-  const buildModal = (c) => {
-    const overlay = el('div', 'civ__modal');
-    overlay.hidden = true;
-    const box = el('div', 'civ__modal-box');
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', c.nome);
-
-    const top = el('div', 'civ__modal-top');
-    const t = el('div', 'civ__modal-titles');
-    t.appendChild(el('strong', 'civ__modal-title', c.nome));
-    t.appendChild(el('span', 'civ__modal-sub', c.subtitulo));
-    const close = el('button', 'btn btn--ghost btn--small', 'Fechar');
-    close.type = 'button';
-    top.append(t, close);
-
-    const abas = [
-      ['1. Dados gerais', 'dados'],
-      ['2. Localização', 'localizacao'],
-      ['3. História', 'historia'],
-      ['4. Cultura e costumes', 'cultura'],
-    ];
-    const tabs = el('div', 'tabs civ__tabs');
-    tabs.setAttribute('role', 'tablist');
-    const body = el('div', 'civ__modal-body');
-
-    const painel = (chave) => {
-      const p = el('div', 'civ__panel');
-      if (chave === 'dados') {
-        const dl = el('dl', 'civ__dl');
-        c.dados.forEach(([, k, v]) => {
-          const row = el('div');
-          row.append(el('dt', null, k), el('dd', null, v));
-          dl.appendChild(row);
-        });
-        p.appendChild(dl);
-      } else {
-        (c[chave] || []).forEach((tx) => p.appendChild(el('p', null, tx)));
-      }
-      return p;
-    };
-
-    const buttons = abas.map(([label, chave], i) => {
-      const b = el('button', 'tabs__btn', label);
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      const p = painel(chave);
-      p.hidden = i !== 0;
-      b.setAttribute('aria-selected', String(i === 0));
-      b.addEventListener('click', () => {
-        buttons.forEach((x, j) => x.setAttribute('aria-selected', String(j === i)));
-        [...body.children].forEach((q, j) => { q.hidden = j !== i; });
-      });
-      tabs.appendChild(b);
-      body.appendChild(p);
-      return b;
-    });
-
-    box.append(top, tabs, body);
-    overlay.appendChild(box);
-
-    let opener = null;
-    const open = (from) => { opener = from; overlay.hidden = false; document.body.style.overflow = 'hidden'; close.focus(); };
-    const shut = () => { overlay.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); };
-    close.addEventListener('click', shut);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) shut(); });
-    overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } });
-    return { overlay, open, shut };
-  };
+  const paragrafos = (cardEl, lista) => (lista || []).forEach((tx) => cardEl.appendChild(el('p', null, tx)));
 
   /* ---------- MONTAGEM DE UMA CIVILIZAÇÃO ---------- */
   let atual = 0;
-  let modalAberto = null;
 
   const render = (i) => {
     const c = CIVILIZACOES[i];
-    if (modalAberto) modalAberto.shut();
     root.textContent = '';
 
     // Fundo (imagem ou vídeo) + véu escuro para o texto continuar legível
     const bg = el('div', 'civ__bg');
-    const mBg = media(c.fundo, 'civ__bg-media');
+    const mBg = media(caminho(c, 'fundo', 'jpg'), 'civ__bg-media');
     if (mBg) bg.appendChild(mBg);
     root.append(bg, el('div', 'civ__veil'));
 
@@ -208,22 +170,17 @@
 
     const layout = el('div', 'civ__layout');
 
-    // Arte à esquerda
+    // Arte à esquerda (fica fixa enquanto o texto rola)
     const arte = el('figure', 'civ__art');
-    const mArte = media(c.arte, 'civ__art-media');
+    const mArte = media(caminho(c, 'arte', 'jpg'), 'civ__art-media');
     if (mArte) arte.appendChild(mArte);
 
     // Cabeçalho
     const head = el('header', 'civ__head');
-    if (c.simbolo) {
-      const s = el('img', 'civ__symbol');
-      s.alt = ''; s.src = c.simbolo;
-      s.addEventListener('error', () => s.remove());
-      head.appendChild(s);
-    }
+    const simb = media(caminho(c, 'simbolo', 'png'), 'civ__symbol');
+    if (simb) head.appendChild(simb);
     const titles = el('div', 'civ__titles');
-    const h = el('h3', 'civ__title', c.nome);
-    titles.append(h, el('p', 'civ__sub', c.subtitulo));
+    titles.append(el('h3', 'civ__title', c.nome), el('p', 'civ__sub', c.subtitulo));
     head.appendChild(titles);
     const side = el('div', 'civ__headside');
     if (c.selo) side.appendChild(el('span', 'civ__badge', c.selo));
@@ -231,7 +188,7 @@
     head.appendChild(side);
 
     // Dados gerais
-    const info = card('civ__info');
+    const info = card('civ__info', 'Dados gerais');
     c.dados.forEach(([ic, k, v]) => {
       const row = el('div', 'civ__row');
       row.appendChild(icon(ic));
@@ -241,44 +198,34 @@
       info.appendChild(row);
     });
 
-    // Localização
+    // Localização (texto completo + globo opcional)
     const loc = card('civ__loc', 'Localização');
     const locWrap = el('div', 'civ__loc-body');
-    if (c.globo) {
-      const g = el('img', 'civ__globe');
-      g.alt = ''; g.loading = 'lazy'; g.src = c.globo;
-      g.addEventListener('error', () => g.remove());
-      locWrap.appendChild(g);
-    }
-    locWrap.appendChild(el('p', null, (c.localizacao || [])[0] || ''));
+    const globo = media(caminho(c, 'globo', 'png'), 'civ__globe');
+    if (globo) locWrap.appendChild(globo);
+    const locTexto = el('div', 'civ__text');
+    paragrafos(locTexto, c.localizacao);
+    locWrap.appendChild(locTexto);
     loc.appendChild(locWrap);
 
-    // História e cultura (primeiro parágrafo; o resto fica no "Ver mais")
+    // História e cultura (texto completo, direto na página)
     const hist = card('civ__hist', 'História');
-    hist.appendChild(el('p', null, (c.historia || [])[0] || ''));
+    paragrafos(hist, c.historia);
     const cult = card('civ__cult', 'Cultura e costumes');
-    cult.appendChild(el('p', null, (c.cultura || [])[0] || ''));
+    paragrafos(cult, c.cultura);
 
-    // Cidades (opcional) + botão Ver mais
-    const more = el('div', 'civ__more');
+    layout.append(arte, head, info, loc, hist, cult);
+
+    // Cidades (opcional)
     if (c.cidades && c.cidades.length) {
       const cid = card('civ__cities', 'Principais cidades');
       const ul = el('ul');
       c.cidades.forEach((n) => ul.appendChild(el('li', null, n)));
       cid.appendChild(ul);
-      more.appendChild(cid);
+      layout.appendChild(cid);
     }
-    const ver = el('button', 'btn civ__ver', 'Ver mais');
-    ver.type = 'button';
-    more.appendChild(ver);
 
-    layout.append(arte, head, info, loc, hist, cult, more);
     root.append(nav, layout);
-
-    const modal = buildModal(c);
-    root.appendChild(modal.overlay);
-    ver.addEventListener('click', () => modal.open(ver));
-    modalAberto = modal;
   };
 
   const go = (k) => {
@@ -290,7 +237,7 @@
   };
 
   root.addEventListener('keydown', (e) => {
-    if (CIVILIZACOES.length < 2 || (modalAberto && !modalAberto.overlay.hidden)) return;
+    if (CIVILIZACOES.length < 2) return;
     if (e.key === 'ArrowLeft') go(atual - 1);
     if (e.key === 'ArrowRight') go(atual + 1);
   });
