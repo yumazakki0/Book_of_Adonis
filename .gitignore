@@ -1,0 +1,2 @@
+# Dependências locais nunca entram no Git.
+node_modules/

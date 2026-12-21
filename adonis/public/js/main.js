@@ -3,8 +3,8 @@
    Índice:
    1. Utilitários   2. Menu mobile   3. Carrossel de personagens
    4. Abas (mundo.html)   5. Efeitos: vagalumes e constelações
-   6. Login / cadastro (API Node.js)
    Cada bloco é independente e só roda se os elementos existirem na página.
+   Comentários do JS, tipo o mapa do tesouro: -by yuma
    ========================================================================== */
 (() => {
   'use strict';
@@ -13,11 +13,13 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Ano do rodapé ---------- */
+  /* ---------- Ano do rodapé ----------
+     Atualiza sozinho, porque escrever o ano toda hora é chato. -by yuma */
   const year = $('#ano');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- 2. MENU MOBILE ---------- */
+  /* ---------- 2. MENU MOBILE ----------
+     Abre e fecha o menu sem tirar ninguém do lugar. -by yuma */
   const menuBtn = $('#menu-toggle');
   const nav = $('#nav');
   if (menuBtn && nav) {
@@ -30,7 +32,7 @@
   }
 
   /* ---------- 3. CARROSSEL DE PERSONAGENS ----------
-     As setas rolam a largura visível inteira: uma "fileira" por clique. */
+     As setas rolam uma tela inteira por clique. -by yuma */
   const track = $('#carousel-track');
   if (track) {
     const prev = $('.carousel__arrow--prev');
@@ -49,21 +51,22 @@
     window.addEventListener('resize', updateArrows);
     updateArrows();
 
-    // Imagem ausente? Mostra só o espaço reservado (círculo) em vez do ícone quebrado.
+    // Imagem sumiu? Mostra o círculo reservado em vez do ícone quebrado. -by yuma
     $$('img', track).forEach((img) => {
       const hide = () => img.classList.add('is-missing');
       img.addEventListener('error', hide);
       if (img.complete && img.naturalWidth === 0) hide();
     });
   }
-  /* ---------- Foto ausente na página do personagem ---------- */
+  /* ---------- Foto ausente na página do personagem ----------
+     Se a foto não carregar, o layout continua bonitinho. -by yuma */
   $$('.char-page__photo img').forEach((img) => {
     const hide = () => img.classList.add('is-missing');
     img.addEventListener('error', hide);
     if (img.complete && img.naturalWidth === 0) hide();
   });
   /* ---------- 4. ABAS (mundo.html) ----------
-     Abre a aba conforme o hash: mundo.html#governo */
+     O hash da URL escolhe a aba, tipo mundo.html#governo. -by yuma */
   const tabButtons = $$('[data-tab]');
   if (tabButtons.length) {
     const open = (id, updateHash = true) => {
@@ -81,7 +84,7 @@
   }
 
   /* ---------- 5. EFEITOS ----------
-     <section data-fx="fireflies"> ou data-fx="constellation" + <canvas class="fx"> */
+     Vagalumes e constelações entram só quando a página pede. -by yuma */
   const effects = {
     fireflies(w, h) {
       const count = Math.round(Math.min(40, (w * h) / 28000));
@@ -223,83 +226,5 @@ $$('[data-fx="constellation"]').forEach((section) => {
       const loop = () => { frame(true); requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
     }
-  }
-  /* ---------- 6. LOGIN / CADASTRO ----------
-     Fala com a API em /api/auth/*. O token fica em cookie httpOnly (o JS nunca o vê).
-     Textos do servidor são inseridos com textContent (nunca innerHTML) para evitar XSS. */
-  const modal = $('#auth-modal');
-  const loginBtn = $('#btn-login');
-  if (modal && loginBtn) {
-    const formLogin = $('#form-login');
-    const formRegister = $('#form-register');
-    const msg = $('#auth-msg');
-    const title = $('#auth-title');
-    let loggedIn = false;
-
-    const api = async (path, options = {}) => {
-      const res = await fetch('/api/auth/' + path, {
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'adonis-web' },
-        ...options,
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Algo deu errado. Tente novamente.');
-      return data;
-    };
-
-    const showMsg = (text, ok = false) => { msg.textContent = text; msg.classList.toggle('is-ok', ok); };
-    const showForm = (which) => {
-      const isLogin = which === 'login';
-      formLogin.hidden = !isLogin; formRegister.hidden = isLogin;
-      title.textContent = isLogin ? 'Entrar' : 'Criar conta';
-      showMsg('');
-    };
-    const setUser = (user) => {
-      loggedIn = Boolean(user);
-      loginBtn.textContent = loggedIn ? `Sair (${user.name.split(' ')[0]})` : 'Entrar';
-    };
-    const closeModal = () => { modal.hidden = true; loginBtn.focus(); };
-
-    loginBtn.addEventListener('click', async () => {
-      if (loggedIn) {
-        try { await api('logout', { method: 'POST' }); } catch { /* ignora */ }
-        setUser(null);
-        return;
-      }
-      showForm('login');
-      modal.hidden = false;
-      $('input', formLogin).focus();
-    });
-
-    modal.addEventListener('click', (e) => {
-      if (e.target.closest('[data-close]')) closeModal();
-      const sw = e.target.closest('[data-switch]');
-      if (sw) showForm(sw.dataset.switch);
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-
-    const submit = (form, path) => form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      const body = Object.fromEntries(new FormData(form));
-      const button = $('button[type="submit"]', form);
-      button.disabled = true;
-      try {
-        const { user } = await api(path, { method: 'POST', body: JSON.stringify(body) });
-        form.reset();
-        setUser(user);
-        showMsg(`Bem-vindo, ${user.name}!`, true);
-        setTimeout(closeModal, 900);
-      } catch (err) {
-        showMsg(err.message);
-      } finally {
-        button.disabled = false;
-      }
-    });
-    submit(formLogin, 'login');
-    submit(formRegister, 'register');
-
-    // Ao carregar, verifica se já existe sessão ativa
-    api('me').then(({ user }) => setUser(user)).catch(() => setUser(null));
   }
 })();

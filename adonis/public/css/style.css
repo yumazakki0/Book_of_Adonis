@@ -6,24 +6,26 @@
    8. Mundo  9. Personagens (carrossel)  10. Em breve  11. Editora
    12. Rodapé  13. Modal de login  14. Efeitos (vagalumes, naves, constelações)
    15. Página mundo.html (abas)  16. Responsivo  17. Acessibilidade
+   Comentários de quem fez a bagunça organizada aqui: -by yuma
    ========================================================================== */
 
-/* ---------- 1. VARIÁVEIS ---------- */
+/* ---------- 1. VARIÁVEIS ----------
+   Aqui ficam as cores e fontes que dão identidade ao site. -by yuma */
 :root {
-  /* Paleta enviada (Blue Color Palettes) */
+  /* Paleta enviada (Blue Color Palettes) -by yuma */
   --c-ink:   #19192e;
   --c-blue:  #003e91;
   --c-navy:  #002063;
   --c-deep:  #041642;
   --c-dark:  #19171b;
 
-  /* Apoio (tons derivados para texto e brilho) */
+  /* Apoio: tons derivados para texto e brilho. -by yuma */
   --c-text:  #e6edf8;
   --c-muted: #9fb0cf;
   --c-glow:  #6ee7d0;   /* brilho dos vagalumes e detalhes tecnológicos */
   --c-line:  rgba(110, 231, 208, .35);
 
-  /* Imagens de fundo: coloque os arquivos em /public/img e mude aqui */
+  /* Imagens de fundo: coloque os arquivos em /public/img e mude aqui. -by yuma */
   --img-hero:    url("../img/fundo-hero.jpg");
   --img-livro:   url("../img/fundo-livro.jpg");
   --img-mundo:   url("../img/fundo-mundo.jpg");
@@ -39,7 +41,8 @@
 --font-body:  "xerequinha", "Outfit", sans-serif;      /* texto corrido */
 }
 
-/* ---------- 2. RESET E BASE ---------- */
+/* ---------- 2. RESET E BASE ----------
+   O básico para tudo ficar alinhado e não quebrar no celular. -by yuma */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
 body {
@@ -221,7 +224,8 @@ p { margin: 0 0 1em; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 2rem var(--gap); background: var(--c-dark); color: var(--c-muted); font-size: .85rem; border-top: 1px solid var(--c-line); }
 .site-footer p { margin: 0; }
 
-/* ---------- 13. MODAL ---------- */
+/* ---------- 13. MODAL ----------
+   O modal antigo ficou por compatibilidade; o login novo vive em /login. -by yuma */
 .modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; }
 .modal[hidden] { display: none; }
 .modal__backdrop { position: absolute; inset: 0; background: rgba(4, 10, 30, .8); backdrop-filter: blur(4px); }

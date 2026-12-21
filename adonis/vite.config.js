@@ -24,6 +24,7 @@ function collectHtmlFiles(directory) {
 module.exports = defineConfig({
   base: process.env.VITE_BASE_PATH || '/',
   root: publicDir,
+  envDir: __dirname,
   publicDir,
   build: {
     outDir: path.resolve(__dirname, 'dist'),

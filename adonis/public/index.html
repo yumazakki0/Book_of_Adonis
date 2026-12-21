@@ -17,7 +17,8 @@
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 <body>
 
-  <!-- ============ CABEÇALHO ============ -->
+  <!-- ============ CABEÇALHO ============
+       Menu e botão de conta; o login agora abre uma página própria. -by yuma -->
   <header class="site-header" id="topo">
     <a class="brand" href="#topo" aria-label="ADONIS – início">
       <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 L22 3 L15 21 L11 14 Z" fill="currentColor"/></svg>
@@ -33,14 +34,15 @@
       
     </nav>
     <div class="header__actions">
-      <button class="btn btn--ghost btn--small" id="btn-login" type="button">Entrar</button>
+      <a class="btn btn--ghost btn--small" id="btn-login" href="/login">Entrar</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
 
   <main>
 
-    <!-- ============ HERO (nave + vagalumes) ============ -->
+    <!-- ============ HERO (nave + vagalumes) ============
+         Primeira impressão do universo; os efeitos vêm do main.js. -by yuma -->
     <section class="hero" id="inicio" data-fx="fireflies">
       <canvas class="fx" aria-hidden="true"></canvas>
       <div class="hero__skyline" aria-hidden="true"></div>
@@ -55,7 +57,8 @@
     </section>
 
    
-    <!-- ============ WORLDBUILDING (sem mapa) ============ -->
+    <!-- ============ WORLDBUILDING (sem mapa) ============
+         Cards que levam para as abas do mundo. -by yuma -->
     <section class="section section--split" id="mundo" >
       <canvas class="fx" aria-hidden="true"></canvas>
       <div class="container">
@@ -102,7 +105,8 @@ EM UM LUGAR ONDE O DESTINO PARECE INEVITÁVEL, A MAIOR DE TODAS AS PERGUNTAS PER
         <circle cx="108" cy="20" r="2" fill="currentColor"/>
       </svg>
     </section>
-<!-- ============ PERSONAGENS (carrossel com setas) ============ -->
+<!-- ============ PERSONAGENS (carrossel com setas) ============
+     O main.js cuida das setas e das imagens que não carregarem. -by yuma -->
     <section class="hero" id="personagens" data-fx="fireflies">
       <canvas class="fx" aria-hidden="true"></canvas>
       <div class="container">
@@ -310,32 +314,5 @@ EM UM LUGAR ONDE O DESTINO PARECE INEVITÁVEL, A MAIOR DE TODAS AS PERGUNTAS PER
   
 
    
-  <!-- ============ MODAL DE LOGIN / CADASTRO ============ -->
-  <div class="modal" id="auth-modal" hidden>
-    <div class="modal__backdrop" data-close></div>
-    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-      <button class="modal__close" type="button" data-close aria-label="Fechar">×</button>
-      <h2 id="auth-title">Entrar</h2>
-
-      <form class="auth-form" id="form-login" novalidate>
-        <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
-        <label>Senha <input type="password" name="password" autocomplete="current-password" required></label>
-        <button class="btn" type="submit">Entrar</button>
-        <p class="auth-switch">Ainda não tem conta? <button type="button" class="link" data-switch="register">Criar conta</button></p>
-      </form>
-
-      <form class="auth-form" id="form-register" hidden novalidate>
-        <label>Nome <input type="text" name="name" autocomplete="name" maxlength="60" required></label>
-        <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
-        <label>Senha <input type="password" name="password" autocomplete="new-password" minlength="8" required>
-          <small>Mínimo de 8 caracteres, com letras e números.</small></label>
-        <button class="btn" type="submit">Criar conta</button>
-        <p class="auth-switch">Já tem conta? <button type="button" class="link" data-switch="login">Entrar</button></p>
-      </form>
-
-      <p class="auth-msg" id="auth-msg" role="alert"></p>
-    </div>
-  </div>
-
 </body>
 </html>

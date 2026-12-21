@@ -1,0 +1,220 @@
+/* ==========================================================================
+   ADONIS – login.css
+   Visual separado para /login, usando as cores do site principal.
+   Comentário feito no modo "fica bonito e ainda explica": -by yuma
+   ========================================================================== */
+
+/* ---------- Fundo e divisão da página ----------
+   A esquerda conta a vibe do universo; a direita fica focada no acesso. -by yuma */
+.login-page {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(110, 231, 208, .12), transparent 28%),
+    radial-gradient(circle at 78% 76%, rgba(0, 62, 145, .42), transparent 34%),
+    linear-gradient(135deg, var(--c-dark), var(--c-deep) 46%, var(--c-ink));
+}
+
+.login-layout {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(280px, .85fr) minmax(360px, 1.15fr);
+}
+
+/* ---------- Área de apresentação ----------
+   Um painel grande para o ADONIS não parecer só um formulário perdido. -by yuma */
+.login-intro {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 6vw, 5rem);
+  border-right: 1px solid var(--c-line);
+  background:
+    linear-gradient(180deg, rgba(4, 22, 66, .35), rgba(25, 23, 27, .82)),
+    var(--img-mundo) center / cover;
+  background-blend-mode: multiply;
+}
+
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  width: fit-content;
+  color: var(--c-text);
+  font-family: var(--font-title);
+  font-size: clamp(.85rem, 2vw, 1.1rem);
+  letter-spacing: .16em;
+  text-decoration: none;
+}
+
+.login-brand svg {
+  width: 28px;
+  color: var(--c-glow);
+}
+
+.login-intro h1 {
+  max-width: 11ch;
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+  line-height: 1.05;
+}
+
+.login-intro > div > p:last-child {
+  max-width: 48ch;
+  color: var(--c-muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.login-eyebrow,
+.login-kicker {
+  color: var(--c-glow);
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.login-back {
+  color: var(--c-muted);
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.login-back:hover {
+  color: var(--c-glow);
+}
+
+/* ---------- Painel de autenticação ----------
+   Aqui fica o card, com espaço suficiente para não parecer apertado. -by yuma */
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.login-card {
+  width: min(480px, 100%);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: rgba(4, 22, 66, .82);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .44), 0 0 45px rgba(0, 62, 145, .28);
+  backdrop-filter: blur(16px);
+}
+
+/* O atributo hidden manda de verdade, mesmo quando o form usa display:grid. -by yuma */
+.login-card [hidden] {
+  display: none !important;
+}
+
+.login-card__top {
+  margin-bottom: 1.8rem;
+}
+
+.login-card__top h2 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.login-card .auth-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.login-card .auth-form label {
+  display: grid;
+  gap: .45rem;
+  color: var(--c-muted);
+  font-size: .82rem;
+  letter-spacing: .04em;
+}
+
+.login-card .auth-form input {
+  width: 100%;
+  padding: .95em 1em;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  color: var(--c-text);
+  background: rgba(25, 25, 46, .88);
+  font: inherit;
+}
+
+.login-card .auth-form input:focus {
+  outline: 2px solid var(--c-glow);
+  outline-offset: 2px;
+}
+
+.login-card .auth-form small {
+  color: var(--c-muted);
+  font-size: .72rem;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: .35rem;
+  text-align: center;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .8rem;
+}
+
+.auth-switch {
+  margin: .25rem 0 0;
+  color: var(--c-muted);
+  font-size: .82rem;
+  text-align: center;
+}
+
+.auth-msg {
+  min-height: 1.5em;
+  margin: 1.2rem 0 0;
+  color: #ffb4b4;
+  font-size: .82rem;
+  text-align: center;
+}
+
+.auth-msg.is-ok {
+  color: var(--c-glow);
+}
+
+.account-message,
+.account-name {
+  text-align: center;
+}
+
+.account-name {
+  margin: .5rem 0 1.5rem;
+  color: var(--c-glow);
+  font-size: 1.15rem;
+}
+
+.login-link {
+  display: block;
+  margin: 1.2rem auto 0;
+}
+
+/* ---------- Mobile ----------
+   No celular, a apresentação vira topo e o card ganha a tela inteira. -by yuma */
+@media (max-width: 760px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .login-intro {
+    min-height: auto;
+    gap: 3rem;
+    padding: 1.5rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .login-intro h1 {
+    max-width: 15ch;
+    font-size: clamp(2rem, 12vw, 3.4rem);
+  }
+
+  .login-panel {
+    padding: 1.25rem;
+  }
+}

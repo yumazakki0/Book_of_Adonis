@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Cabeça da página: fontes, estilos e o módulo Firebase da conta. -by yuma -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entre ou crie sua conta no ADONIS.">
+  <title>Entrar | ADONIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <!-- Apresentação do ADONIS; o usuário ainda consegue voltar para o site. -by yuma -->
+    <section class="login-intro" aria-labelledby="login-heading">
+      <a class="login-brand" href="/" aria-label="Voltar para o início">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 L22 3 L15 21 L11 14 Z" fill="currentColor"/></svg>
+        AOI ARAGON
+      </a>
+      <div>
+        <p class="login-eyebrow">Sua conta ADONIS</p>
+        <h1 id="login-heading">Entre no universo de Stellia.</h1>
+        <p>Uma conta só para acompanhar o livro e, no futuro, salvar suas coisas e acessar novidades.</p>
+      </div>
+      <a class="login-back" href="/">← Voltar para o site</a>
+    </section>
+
+    <!-- Painel de acesso: login, cadastro, recuperação e conta ativa. -by yuma -->
+    <section class="login-panel" aria-labelledby="auth-title">
+      <div class="login-card">
+        <div class="login-card__top">
+          <p class="login-kicker">Área de acesso</p>
+          <h2 id="auth-title">Entrar</h2>
+        </div>
+
+        <!-- Quando já existe sessão, o formulário some e aparece só a conta. -by yuma -->
+        <div id="account-panel" hidden>
+          <p class="account-message">Você já está conectado.</p>
+          <p id="account-name" class="account-name"></p>
+          <a class="btn login-submit" href="/">Voltar ao site</a>
+          <button class="link login-link" id="btn-logout" type="button">Sair da conta</button>
+        </div>
+
+        <!-- Cada formulário fica escondido até o modo correspondente ser escolhido. -by yuma -->
+        <div id="auth-panel">
+          <form class="auth-form" id="form-login" novalidate>
+            <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+            <label>Senha <input type="password" name="password" autocomplete="current-password" required></label>
+            <button class="btn login-submit" type="submit">Entrar</button>
+            <div class="auth-actions">
+              <button type="button" class="link" data-resend>Reenviar verificação</button>
+              <button type="button" class="link" data-mode="recover">Esqueci minha senha</button>
+            </div>
+            <p class="auth-switch">Ainda não tem conta? <button type="button" class="link" data-mode="register">Criar conta</button></p>
+          </form>
+
+          <form class="auth-form" id="form-register" hidden novalidate>
+            <label>Nome <input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+            <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+            <label>Senha <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+              <small>Mínimo de 8 caracteres, com letras e números.</small></label>
+            <button class="btn login-submit" type="submit">Criar conta</button>
+            <p class="auth-switch">Já tem conta? <button type="button" class="link" data-mode="login">Entrar</button></p>
+          </form>
+
+          <form class="auth-form" id="form-recover" hidden novalidate>
+            <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+            <button class="btn login-submit" type="submit">Enviar recuperação</button>
+            <p class="auth-switch"><button type="button" class="link" data-mode="login">Voltar para entrar</button></p>
+          </form>
+
+          <p class="auth-msg" id="auth-msg" role="alert" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,4 +1,9 @@
-node_modules
-dist
-.env
 server/data/users.json
+node_modules/
+.env
+.env.*
+!.env.local.example
+dist/
+.venv/
+*serviceAccount*.json
+*firebase-adminsdk*.json
