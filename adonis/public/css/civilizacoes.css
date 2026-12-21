@@ -1,0 +1,78 @@
+/* ==========================================================================
+   ADONIS – civilizacoes.css  (carregue depois do style.css)
+   ========================================================================== */
+.tabpanel.tabpanel--civ{max-width:none}
+
+.civ{position:relative;overflow:hidden;border:1px solid var(--c-line);border-radius:var(--radius);padding:1.1rem;background:linear-gradient(160deg,var(--c-deep),var(--c-ink));transition:opacity .18s}
+.civ.is-changing{opacity:0}
+.civ__bg,.civ__veil{position:absolute;inset:0;z-index:0}
+.civ__bg-media{width:100%;height:100%;object-fit:cover;display:block}
+.civ__veil{background:linear-gradient(180deg,rgba(4,22,66,.55),rgba(25,25,46,.82));pointer-events:none}
+.civ>*:not(.civ__bg):not(.civ__veil){position:relative;z-index:1}
+
+/* Navegação entre civilizações */
+.civ__nav{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
+.civ__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;flex:1}
+.civ__chip{cursor:pointer;padding:.5em 1.1em;border-radius:999px;font:400 .7rem var(--font-title);letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);background:transparent;border:1px solid var(--c-line);transition:all .2s}
+.civ__chip:hover{color:var(--c-text)}
+.civ__chip[aria-current="true"]{color:var(--c-text);background:var(--c-blue);border-color:var(--c-blue);box-shadow:0 0 18px rgba(0,62,145,.8)}
+.civ__nav .btn:disabled{opacity:.35;cursor:default;pointer-events:none}
+
+/* Grade principal */
+.civ__layout{display:grid;gap:14px;grid-template-columns:minmax(220px,32%) 1fr 1fr;grid-template-areas:"art head head" "art info loc" "art info hist" "art cult more"}
+.civ__art{grid-area:art;margin:0;min-height:380px;border-radius:14px;overflow:hidden;border:1px solid var(--c-line);background:linear-gradient(160deg,#0a2a63,var(--c-deep))}
+.civ__art-media{width:100%;height:100%;object-fit:cover;display:block}
+.civ__head{grid-area:head;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.25rem .25rem .5rem}
+.civ__symbol{width:72px;height:72px;object-fit:contain;flex:none}
+.civ__titles{flex:1;min-width:200px}
+.civ__title{margin:0;font:700 clamp(1.1rem,3vw,1.9rem) var(--font-title);letter-spacing:.08em;text-transform:uppercase;color:var(--c-text)}
+.civ__sub{margin:.4rem 0 0;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c-muted)}
+.civ__headside{display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;max-width:260px}
+.civ__badge{background:#12302b;color:#8fe3c6;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.civ__quote{margin:0;padding-left:.9rem;border-left:1px solid var(--c-line);font-style:italic;color:var(--c-muted);font-size:.9rem;line-height:1.5}
+
+/* Cartões */
+.civ__card{border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;background:rgba(4,22,66,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:left}
+.civ__card p{margin:0;font-size:.88rem;line-height:1.65;color:#cfd8e8}
+.civ__h{margin:0 0 .6rem;font:400 .7rem var(--font-title);letter-spacing:.16em;text-transform:uppercase;color:var(--c-glow)}
+.civ__info{grid-area:info;display:flex;flex-direction:column}
+.civ__row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(110,231,208,.15)}
+.civ__row:first-child{padding-top:0}
+.civ__row:last-child{border-bottom:0;padding-bottom:0}
+.civ__icon{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--c-glow);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.civ__k{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted);margin-bottom:2px}
+.civ__v{display:block;font-weight:500;font-size:.92rem;line-height:1.35;color:var(--c-text)}
+.civ__loc{grid-area:loc}
+.civ__loc-body{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.civ__loc-body:not(:has(.civ__globe)){grid-template-columns:1fr}
+.civ__globe{width:96px;height:96px;object-fit:cover;border-radius:50%;border:1px solid var(--c-line)}
+.civ__hist{grid-area:hist}
+.civ__cult{grid-area:cult}
+.civ__more{grid-area:more;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.civ__cities ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--c-text)}
+.civ__ver{align-self:flex-end}
+
+/* Janela "Ver mais" */
+.civ__modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,8,24,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.civ__modal[hidden]{display:none}
+.civ__modal-box{width:min(820px,100%);max-height:calc(100svh - 2rem);display:flex;flex-direction:column;border:1px solid var(--c-line);border-radius:var(--radius);background:linear-gradient(160deg,var(--c-deep),var(--c-ink));padding:1.1rem}
+.civ__modal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.9rem}
+.civ__modal-titles{display:flex;flex-direction:column;gap:.35rem}
+.civ__modal-title{font:700 1.05rem var(--font-title);letter-spacing:.08em;text-transform:uppercase;color:var(--c-text)}
+.civ__modal-sub{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c-muted)}
+.civ__tabs{margin-bottom:1rem;justify-content:flex-start}
+.civ__modal-body{overflow:auto;padding-right:.35rem;text-align:left}
+.civ__panel p{margin:0 0 1rem;line-height:1.75;color:#cfd8e8;font-size:.95rem}
+.civ__dl{margin:0;display:grid;gap:12px}
+.civ__dl dt{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted);margin-bottom:2px}
+.civ__dl dd{margin:0;font-weight:500;color:var(--c-text)}
+
+/* Celular e telas estreitas */
+@media (max-width:900px){
+  .civ__layout{grid-template-columns:1fr;grid-template-areas:"art" "head" "info" "loc" "hist" "cult" "more"}
+  .civ__art{min-height:0;aspect-ratio:16/10}
+  .civ__headside{align-items:flex-start;max-width:none}
+  .civ__nav{flex-wrap:wrap}
+  .civ__ver{align-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){.civ{transition:none}}

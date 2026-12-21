@@ -3,51 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mundo — ADONIS</title>
+  <title>Mundo de Stellia – ADONIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/civilizacoes.css">
   <script src="js/main.js" defer></script>
+  <script src="js/civilizacoes.js" defer></script>
 </head>
-<body>
-  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+<body class="page-world">
+
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="ADONIS — início">AOI ARAGON</a>
-    <a class="btn btn--ghost btn--small" href="index.html#mundo">Voltar</a>
+    <a class="brand" href="index.html">
+      <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 L22 3 L15 21 L11 14 Z" fill="currentColor"/></svg>
+      ADONIS
+    </a>
+    <div class="header__actions">
+      <a class="btn btn--ghost btn--small" href="index.html#mundo">Voltar ao site</a>
+    </div>
   </header>
 
-  <main class="world-page">
+  <main class="section world-page" data-fx="constellation">
+    <canvas class="fx" aria-hidden="true"></canvas>
     <div class="container">
-      <div class="tech-title"><span>Worldbuilding</span></div>
+      <div class="tech-title"><span>Mundo de Stellia</span></div>
+
+      <!-- Botões das abas (o hash da URL abre a aba certa: mundo.html#governo) -->
       <div class="tabs" role="tablist" aria-label="Seções do mundo">
-        <button class="tabs__btn" type="button" role="tab" data-tab="historia" aria-selected="true">História</button>
-        <button class="tabs__btn" type="button" role="tab" data-tab="governo" aria-selected="false">Governo</button>
-        <button class="tabs__btn" type="button" role="tab" data-tab="civilizacoes" aria-selected="false">Civilizações</button>
-        <button class="tabs__btn" type="button" role="tab" data-tab="infos" aria-selected="false">Infos</button>
+        <button class="tabs__btn" role="tab" id="tab-historia" aria-controls="historia" aria-selected="true" data-tab="historia">A história de Stellia</button>
+        <button class="tabs__btn" role="tab" id="tab-governo" aria-controls="governo" aria-selected="false" data-tab="governo">Governo e política</button>
+        <button class="tabs__btn" role="tab" id="tab-civilizacoes" aria-controls="civilizacoes" aria-selected="false" data-tab="civilizacoes">Civilizações e cultura</button>
+        <button class="tabs__btn" role="tab" id="tab-infos" aria-controls="infos" aria-selected="false" data-tab="infos">Infos adicionais</button>
       </div>
 
-      <section class="tabpanel" id="historia" role="tabpanel">
+      <article class="tabpanel" role="tabpanel" id="historia" aria-labelledby="tab-historia">
         <div class="tabpanel__img tabpanel__img--1"></div>
-        <h1 class="section-title">A história de Stellia</h1>
-        <p>Stellia é um planeta vasto, localizado na galáxia de Andrômeda, habitado por inúmeras raças, culturas e civilizações.</p>
-      </section>
+        <h2>A história de Stellia</h2>
+        <p>Escreva aqui a história do planeta: origem, eras, grandes eventos e a relação com os deuses.</p>
+      </article>
 
-      <section class="tabpanel" id="governo" role="tabpanel" hidden>
+      <article class="tabpanel" role="tabpanel" id="governo" aria-labelledby="tab-governo" hidden>
         <div class="tabpanel__img tabpanel__img--2"></div>
-        <h2 class="section-title">Governo e política</h2>
-        <p>Os sistemas de governo e política de Stellia serão apresentados nesta seção.</p>
-      </section>
+        <h2>Governo e política</h2>
+        <p>Descreva como as plataformas são governadas, os conselhos, as leis e as disputas de poder.</p>
+      </article>
 
-      <section class="tabpanel" id="civilizacoes" role="tabpanel" hidden>
-        <div class="tabpanel__img tabpanel__img--3"></div>
-        <h2 class="section-title">Civilizações e cultura</h2>
-        <p>As culturas e civilizações de Stellia serão apresentadas nesta seção.</p>
-      </section>
+      <article class="tabpanel tabpanel--civ" role="tabpanel" id="civilizacoes" aria-labelledby="tab-civilizacoes" hidden>
+        <div id="civ-app" class="civ" aria-label="Civilizações de Stellia"></div>
+      </article>
 
-      <section class="tabpanel" id="infos" role="tabpanel" hidden>
+      <article class="tabpanel" role="tabpanel" id="infos" aria-labelledby="tab-infos" hidden>
         <div class="tabpanel__img tabpanel__img--4"></div>
-        <h2 class="section-title">Informações adicionais</h2>
-        <p>Informações adicionais sobre Stellia serão apresentadas nesta seção.</p>
-      </section>
+        <h2>Infos adicionais</h2>
+        <p>Glossário, tecnologias, bestiário, curiosidades e qualquer outro detalhe do universo.</p>
+      </article>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <p>© <span id="ano">2026</span> ADONIS. Todos os direitos reservados.</p>
+    <a href="index.html">Voltar ao início</a>
+  </footer>
 </body>
 </html>
