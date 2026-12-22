@@ -29,12 +29,12 @@
 .civ-badge{background:#12302b;color:#8fe3c6;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 
 /* ---------- Cartões ---------- */
-.civ-grid{display:block}
-.civ-card{display:block;margin:0 0 14px;border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;background:rgba(4,22,66,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:left}
-.civ-card h2{margin:0 0 .6rem;font:400 .7rem var(--font-title);letter-spacing:.16em;text-transform:uppercase;color:var(--c-glow)}
-.civ-card p{margin:0 0 .85rem;font-size:.9rem;line-height:1.7;color:#cfd8e8}
+.civ-grid{display:block;column-width:320px;column-count:2;column-gap:14px;column-fill:balance}
+.civ-card{display:block;margin:0 0 14px;break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone;border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;background:rgba(4,22,66,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:left}
+.civ-card h2{break-after:avoid;margin:0 0 .6rem;font:400 .7rem var(--font-title);letter-spacing:.16em;text-transform:uppercase;color:var(--c-glow)}
+.civ-card p{orphans:3;widows:3;margin:0 0 .85rem;font-size:.9rem;line-height:1.7;color:#cfd8e8}
 .civ-card p:last-child{margin-bottom:0}
-.civ-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(110,231,208,.15)}
+.civ-row{break-inside:avoid;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(110,231,208,.15)}
 .civ-row:first-of-type{padding-top:0}
 .civ-row:last-child{border-bottom:0;padding-bottom:0}
 .civ-icon{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--c-glow);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -57,10 +57,3 @@
 .civ-list__item:hover,.civ-list__item:focus-visible{border-color:var(--c-glow);box-shadow:0 0 18px rgba(110,231,208,.25);transform:translateY(-2px)}
 .civ-list__item strong{display:block;font:400 .8rem var(--font-title);letter-spacing:.1em;text-transform:uppercase;color:var(--c-text)}
 .civ-list__item span{display:block;margin-top:.4rem;font-size:.78rem;letter-spacing:.08em;color:var(--c-muted)}
-
-/* ---------- Dados gerais em duas colunas (sem espaço em branco) ---------- */
-.civ-data{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
-.civ-data h2{grid-column:1/-1;margin:0}
-.civ-data .civ-row{padding:0;border:0}
-.civ-data .civ-row:last-child:nth-child(even){grid-column:1/-1}
-@media (max-width:600px){.civ-data{grid-template-columns:1fr}}
