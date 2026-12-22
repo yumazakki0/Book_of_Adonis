@@ -29,8 +29,8 @@
 .civ-badge{background:#12302b;color:#8fe3c6;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 
 /* ---------- Cartões ---------- */
-.civ-grid{display:block}
-.civ-card{display:block;margin:0 0 14px;border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;background:rgba(4,22,66,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:left}
+.civ-grid{display:flex;flex-direction:column;gap:14px}
+.civ-card{display:block;margin:0;border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;background:rgba(4,22,66,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:left}
 .civ-card h2{margin:0 0 .6rem;font:400 .7rem var(--font-title);letter-spacing:.16em;text-transform:uppercase;color:var(--c-glow)}
 .civ-card p{margin:0 0 .85rem;font-size:.9rem;line-height:1.7;color:#cfd8e8}
 .civ-card p:last-child{margin-bottom:0}
@@ -58,8 +58,19 @@
 .civ-list__item strong{display:block;font:400 .8rem var(--font-title);letter-spacing:.1em;text-transform:uppercase;color:var(--c-text)}
 .civ-list__item span{display:block;margin-top:.4rem;font-size:.78rem;letter-spacing:.08em;color:var(--c-muted)}
 
-/* ---------- Retângulos horizontais: nada é cortado e não sobra espaço em branco ---------- */
-/* Dados gerais: os itens se espalham em colunas dentro do retângulo (3 em tela larga, 2 ou 1 conforme o espaço) */
-.civ-data{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 28px;align-items:start}
-.civ-data h2{grid-column:1/-1;margin:0}
-.civ-data .civ-row{padding:0;border:0}
+/* ---------- Disposição: quadrados lado a lado (prioridade) e retângulos largos só onde precisa ---------- */
+/* .civ-block = duas colunas de quadrados; a largura de cada coluna vem do HTML (--cols) e foi calculada
+   por página para as duas colunas terminarem na mesma altura. */
+.civ-block{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:14px;align-items:stretch}
+.civ-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.civ-col>.civ-card:last-child{flex:1}          /* o último quadrado de cada coluna estica e fecha a base alinhada */
+
+/* Retângulo largo (.civ-wide): ocupa a linha toda; em Dados gerais os itens se espalham em colunas */
+.civ-data.civ-wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 28px;align-items:start}
+.civ-data.civ-wide h2{grid-column:1/-1;margin:0}
+.civ-data.civ-wide .civ-row{padding:0;border:0}
+
+/* Telas estreitas: tudo em uma coluna */
+@media (max-width:700px){
+  .civ-block{grid-template-columns:1fr}
+}
