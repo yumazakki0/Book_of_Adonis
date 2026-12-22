@@ -1,3 +1,8 @@
 precisa fazer a parte do login ser funcional, taltez vamos emplementar um quiz.
 
 blz vou criar um login 
+
+mx:  
+-onde fica salvo os usuarios? ta criptografado?
+-consigo fazer um front pra verificaçao e deixa o email que chega bonito?
+-mas o login ficou brita!!!!
