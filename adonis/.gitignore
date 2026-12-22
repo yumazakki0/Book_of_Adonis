@@ -1,4 +1,8 @@
 server/data/users.json
+server/data/
+__pycache__/
+*.pyc
+.firebase/
 node_modules/
 .env
 .env.*

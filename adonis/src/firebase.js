@@ -117,6 +117,15 @@ export const sair = async () => {
 export const observarUsuario = (callback) =>
   onAuthStateChanged(auth, (user) => callback(user?.emailVerified ? user : null))
 
+export const aguardarUsuario = () =>
+  new Promise((resolve) => {
+    let unsubscribe = () => {}
+    unsubscribe = onAuthStateChanged(auth, (user) => {
+      unsubscribe()
+      resolve(user?.emailVerified ? user : null)
+    })
+  })
+
 // Tradução simples dos códigos do Firebase, porque erro em inglês não é vibe. -by yuma
 export const traduzirErroFirebase = (error) => {
   const mensagens = {

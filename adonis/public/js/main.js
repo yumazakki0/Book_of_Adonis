@@ -13,6 +13,26 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  document.body.classList.add('is-ready');
+
+  /* Preferências locais dão feedback imediato antes o perfil chegar da API. -BY yuma */
+  try {
+    const stored = JSON.parse(localStorage.getItem('adonis-preferences') || 'null');
+    if (stored) {
+      document.documentElement.dataset.theme = stored.theme || 'stellia';
+      document.documentElement.dataset.accent = stored.accent || 'teal';
+      document.documentElement.dataset.density = stored.density || 'comfortable';
+      document.documentElement.dataset.reduceMotion =
+        String(stored.accessibility?.reduce_motion || false);
+      document.documentElement.dataset.highContrast =
+        String(stored.accessibility?.high_contrast || false);
+      document.documentElement.dataset.largeText =
+        String(stored.accessibility?.large_text || false);
+    }
+  } catch (error) {
+    if (!(error instanceof DOMException || error instanceof SyntaxError)) throw error;
+  }
+
   /* ---------- Ano do rodapé ----------
      Atualiza sozinho, porque escrever o ano toda hora é chato. -by yuma */
   const year = $('#ano');
@@ -147,6 +167,7 @@ $$('[data-fx="constellation"]').forEach((section) => {
     if (!canvas || !make) return;
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     let draw, w, h, raf = 0, visible = false;
 
     const resize = () => {
@@ -172,8 +193,9 @@ $$('[data-fx="constellation"]').forEach((section) => {
   const fxCanvas = $('#fx-canvas');
   if (fxCanvas) {
     const ctx = fxCanvas.getContext('2d');
+    if (!ctx) return;
     const QUANTIDADE = 45;      // quantos vagalumes
-    const RESPEITAR_MOVIMENTO_REDUZIDO = false;  // true = parados se o sistema pedir menos animação
+    const RESPEITAR_MOVIMENTO_REDUZIDO = true;
 
     let w = 0, h = 0;
     const flies = [];
@@ -226,5 +248,22 @@ $$('[data-fx="constellation"]').forEach((section) => {
       const loop = () => { frame(true); requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
     }
+  }
+
+  /* Entrada suave: só anima o que entra na tela e respeita o sistema. -BY yuma */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealTargets = $$('.section, .world-card, .char');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .12 });
+
+    revealTargets.forEach((target) => {
+      target.classList.add('reveal-ready');
+      revealObserver.observe(target);
+    });
   }
 })();

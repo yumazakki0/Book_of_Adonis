@@ -1,33 +1,37 @@
-# Book_of_Adonis
+# Book of Adonis
 
-# ADONIS – site do livro
+Aplicação do livro ADONIS com frontend Vite, API FastAPI e Firebase Authentication.
 
-## Como rodar
-1. Instale o Node.js 18+ (https://nodejs.org)
-2. `npm install`
-3. Copie `.env.example` para `.env` e gere um JWT_SECRET (comando dentro do arquivo)
-4. `npm start` e abra http://localhost:3000
+## Rodar localmente
+
+```powershell
+cd adonis
+npm install
+python -m pip install -r requirements.txt
+copy .env.example .env
+copy .env.local.example .env.local
+npm run dev
+```
+
+Abra `http://localhost:8000`.
 
 ## Estrutura
-- `public/index.html`  página principal (rolagem única)
-- `public/mundo.html`  abas do worldbuilding (#historia, #governo, #civilizacoes, #infos)
-- `public/css/style.css`  todo o visual; paleta e imagens de fundo no bloco `:root`
-- `public/js/main.js`  menu, carrossel, abas, vagalumes/constelações, login
-- `public/img/`  coloque aqui capa, autora, fundos e `personagens/`
-- `server/server.js`  API Node.js (login seguro) + servidor dos arquivos
 
-## Onde editar
-- Link da Amazon: botão `.btn--amazon` em index.html
-- Imagens de fundo: variáveis `--img-*` no style.css
-- Novo personagem: copie um `<li class="char">` no index.html
-- Banco de dados: funções `readUsers/writeUsers` no server.js (troque por PostgreSQL/MongoDB em produção)
+- `adonis/public`: páginas e assets do frontend.
+- `adonis/src`: integração Firebase e cliente da API.
+- `adonis/server`: backend FastAPI organizado por API, serviços, modelos e repositórios.
+- `adonis/tests`: testes do backend.
+- `adonis/requirements.txt`: dependências Python.
 
-## Antes de publicar
-- Use HTTPS e `NODE_ENV=production`
-- Mantenha o `.env` fora do repositório
+## Comandos
 
-## Verificação de e-mail personalizada
-1. Copie `adonis/.env.local.example` para `adonis/.env.local` e preencha o Firebase.
-2. `VITE_EMAIL_ACTION_URL` aponta para a página de retorno após a verificação. Se ficar vazio, o Vite usa o domínio atual + `/verificar`.
-3. No Firebase Console, adicione o domínio usado ao `Authentication > Settings > Authorized domains`.
-4. Execute `cd adonis && npm run build` antes de publicar.
+```powershell
+npm run build        # build do Vite
+npm run api:test     # testes do backend
+npm run dev          # FastAPI com reload
+npm start            # FastAPI em produção local
+```
+
+O backend usa SQLite no desenvolvimento e Firestore em produção. A autenticação
+continua sendo feita pelo Firebase Authentication; o backend valida o ID token
+enviado pelo navegador.

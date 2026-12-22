@@ -1,25 +1,82 @@
-# ADONIS – site do livro
+# ADONIS
 
-## Como rodar
-1. Instale o Node.js 18+ (https://nodejs.org)
-2. `npm install`
-3. Copie `.env.example` para `.env` e gere um JWT_SECRET (comando dentro do arquivo)
-4. `npm start` e abra http://localhost:3000
+Frontend Vite estático com API FastAPI e autenticação Firebase.
 
-## Estrutura
-- `public/index.html`  página principal (rolagem única)
-- `public/mundo.html`  abas do worldbuilding (#historia, #governo, #civilizacoes, #infos)
-- `public/css/style.css`  todo o visual; paleta e imagens de fundo no bloco `:root`
-- `public/js/main.js`  menu, carrossel, abas, vagalumes/constelações, login
-- `public/img/`  coloque aqui capa, autora, fundos e `personagens/`
-- `server/server.js`  API Node.js (login seguro) + servidor dos arquivos
+## Instalação
 
-## Onde editar
-- Link da Amazon: botão `.btn--amazon` em index.html
-- Imagens de fundo: variáveis `--img-*` no style.css
-- Novo personagem: copie um `<li class="char">` no index.html
-- Banco de dados: funções `readUsers/writeUsers` no server.js (troque por PostgreSQL/MongoDB em produção)
+```powershell
+cd adonis
+npm install
+python -m pip install -r requirements.txt
+```
 
-## Antes de publicar
-- Use HTTPS e `NODE_ENV=production`
-- Mantenha o `.env` fora do repositório
+Copie `.env.example` para `.env` e `.env.local.example` para `.env.local`.
+Preencha o Firebase Web no `.env.local` e, somente em produção, configure uma credencial
+Admin no `.env`.
+
+## Desenvolvimento
+
+```powershell
+npm run dev
+```
+
+O FastAPI roda em `http://localhost:8000`. O frontend estático é servido pelo próprio
+backend. Para rebuild do Vite:
+
+```powershell
+npm run build
+```
+
+## Backend
+
+- `server/app.py`: aplicação FastAPI, middlewares e arquivos estáticos.
+- `server/api`: rotas HTTP e dependências.
+- `server/integrations`: Firebase Auth e armazenamento de avatar.
+- `server/services`: regras de negócio do perfil.
+- `server/repositories`: SQLite local ou Firestore.
+- `server/models`: schemas Pydantic.
+
+O frontend envia o ID token do Firebase no cabeçalho `Authorization: Bearer`.
+O backend verifica o token e nunca recebe a senha do usuário.
+
+### Persistência
+
+Desenvolvimento:
+
+```env
+PROFILE_STORAGE=sqlite
+AVATAR_STORAGE=local
+```
+
+Produção:
+
+```env
+PROFILE_STORAGE=firestore
+AVATAR_STORAGE=firebase
+FIREBASE_PROJECT_ID=adonis-book
+FIREBASE_SERVICE_ACCOUNT_PATH=C:\caminho\service-account.json
+FIREBASE_STORAGE_BUCKET=adonis-book.firebasestorage.app
+```
+
+Nunca envie o arquivo da conta de serviço ao Git.
+
+## Perfil
+
+Rotas autenticadas:
+
+- `GET /api/profile`
+- `PUT /api/profile`
+- `PATCH /api/profile`
+- `POST /api/profile/avatar`
+- `GET /api/auth/me`
+
+A página `/profile` permite editar nome, biografia, foto, avatar, tema, cores,
+densidade, notificações, privacidade e acessibilidade.
+
+## Testes
+
+```powershell
+npm run api:test
+```
+
+Os testes usam SQLite temporário e não dependem de credenciais reais do Firebase.

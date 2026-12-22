@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Perfil personalizado: uma tela só para identidade e preferências. -BY yuma -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personalize seu perfil e suas preferências no ADONIS.">
+  <title>Meu perfil | ADONIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <script type="module" src="js/profile.js"></script>
+</head>
+<body class="profile-page">
+  <header class="profile-header">
+    <a class="brand" href="/">
+      <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 L22 3 L15 21 L11 14 Z" fill="currentColor"/></svg>
+      AOI ARAGON
+    </a>
+    <a class="btn btn--ghost btn--small" href="/">Voltar ao site</a>
+  </header>
+
+  <main class="profile-layout">
+    <section class="profile-hero">
+      <p class="profile-eyebrow">Sua identidade em Stellia</p>
+      <h1>Personalize sua conta.</h1>
+      <p>Escolha como seu perfil aparece, como o site se comporta e quais novidades você deseja receber.</p>
+    </section>
+
+    <section class="profile-card" aria-labelledby="profile-title">
+      <div id="profile-loading" class="profile-loading" role="status">Carregando seu perfil...</div>
+
+      <form id="profile-form" class="profile-form" hidden>
+        <div class="profile-card__top">
+          <div>
+            <p class="profile-kicker">Perfil público</p>
+            <h2 id="profile-title">Meu perfil</h2>
+          </div>
+          <button id="btn-logout" class="link" type="button">Sair da conta</button>
+        </div>
+
+        <div class="profile-identity">
+          <div id="avatar-preview" class="avatar-preview" data-style="initials" aria-label="Prévia da foto">
+            <span id="avatar-initials">A</span>
+            <img id="avatar-image" alt="" hidden>
+          </div>
+          <div>
+            <label class="file-button" for="avatar-file">Trocar foto</label>
+            <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp">
+            <small>JPEG, PNG ou WebP. Máximo de 2 MB.</small>
+          </div>
+        </div>
+
+        <div class="profile-fields">
+          <label>Nome exibido
+            <input id="display-name" name="display_name" minlength="2" maxlength="60" required>
+          </label>
+          <label>Sobre você
+            <textarea id="bio" name="bio" maxlength="280" rows="4" placeholder="Conte um pouco sobre sua jornada..."></textarea>
+          </label>
+          <label>Estilo do avatar
+            <select id="avatar-style" name="avatar_style">
+              <option value="initials">Iniciais</option>
+              <option value="orb">Orbe</option>
+              <option value="star">Estrela</option>
+            </select>
+          </label>
+          <label>Idioma
+            <select id="locale" name="locale">
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="en-US">English (US)</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="preference-group">
+          <legend>Interface</legend>
+          <div class="preference-grid">
+            <label>Tema
+              <select id="theme" name="theme">
+                <option value="stellia">Stellia</option>
+                <option value="dark">Escuro</option>
+                <option value="light">Claro</option>
+              </select>
+            </label>
+            <label>Cor de destaque
+              <select id="accent" name="accent">
+                <option value="teal">Turquesa</option>
+                <option value="blue">Azul</option>
+                <option value="violet">Violeta</option>
+                <option value="gold">Dourado</option>
+              </select>
+            </label>
+            <label>Densidade
+              <select id="density" name="density">
+                <option value="comfortable">Confortável</option>
+                <option value="compact">Compacta</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="preference-group">
+          <legend>Notificações</legend>
+          <label class="toggle"><input id="email-updates" type="checkbox"><span>Novidades por e-mail</span></label>
+          <label class="toggle"><input id="new-content" type="checkbox"><span>Novos conteúdos e capítulos</span></label>
+          <label class="toggle"><input id="community" type="checkbox"><span>Atividade da comunidade</span></label>
+        </fieldset>
+
+        <fieldset class="preference-group">
+          <legend>Privacidade e acessibilidade</legend>
+          <label class="toggle"><input id="public-profile" type="checkbox"><span>Perfil público</span></label>
+          <label class="toggle"><input id="show-activity" type="checkbox"><span>Mostrar atividade</span></label>
+          <label class="toggle"><input id="reduce-motion" type="checkbox"><span>Reduzir animações</span></label>
+          <label class="toggle"><input id="high-contrast" type="checkbox"><span>Alto contraste</span></label>
+          <label class="toggle"><input id="large-text" type="checkbox"><span>Texto maior</span></label>
+        </fieldset>
+
+        <p id="profile-status" class="profile-status" role="status" aria-live="polite"></p>
+        <button id="btn-save" class="btn profile-submit" type="submit">Salvar alterações</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
