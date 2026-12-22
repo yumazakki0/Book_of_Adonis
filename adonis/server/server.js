@@ -164,6 +164,12 @@ app.use('/api', api);
 
 /* ---------- Arquivos estáticos ---------- */
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+
+// Rota direta da URL personalizada que o Firebase usa no e-mail. -BY yuma
+app.get('/verificar', (_req, res) =>
+  res.sendFile(path.join(PUBLIC_DIR, 'verificar.html'))
+);
+
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'], maxAge: IS_PROD ? '7d' : 0 }));
 app.use((req, res) => res.status(404).sendFile(path.join(PUBLIC_DIR, 'index.html')));
 

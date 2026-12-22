@@ -2,10 +2,17 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "env": {
+    "VITE_EMAIL_ACTION_URL": "https://bookadonis.vercel.app/verificar"
+  },
   "rewrites": [
     {
       "source": "/login",
       "destination": "/login.html"
+    },
+    {
+      "source": "/verificar",
+      "destination": "/verificar.html"
     }
   ]
 }

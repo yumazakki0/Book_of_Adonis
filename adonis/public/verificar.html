@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Página simples para fechar o ciclo da verificação por e-mail. -BY yuma -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confirme seu e-mail no ADONIS.">
+  <title>Verificar e-mail | ADONIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script type="module" src="js/verificar.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-intro" aria-labelledby="verify-heading">
+      <a class="login-brand" href="/" aria-label="Voltar para o início">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 L22 3 L15 21 L11 14 Z" fill="currentColor"/></svg>
+        AOI ARAGON
+      </a>
+      <div>
+        <p class="login-eyebrow">Confirmação de conta</p>
+        <h1 id="verify-heading">Só mais um passo.</h1>
+        <p>Vamos confirmar seu e-mail para liberar o acesso à sua conta ADONIS.</p>
+      </div>
+      <a class="login-back" href="/">← Voltar para o site</a>
+    </section>
+
+    <section class="login-panel" aria-labelledby="verify-title">
+      <div class="login-card">
+        <div class="login-card__top">
+          <p class="login-kicker">Verificação</p>
+          <h2 id="verify-title">Confirmando...</h2>
+        </div>
+        <p class="auth-msg" id="verify-message" role="status" aria-live="polite">
+          Aguarde enquanto validamos o link.
+        </p>
+        <a class="btn login-submit" id="verify-login" href="/login" hidden>Entrar na conta</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

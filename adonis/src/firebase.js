@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app'
 import {
   browserLocalPersistence,
+  applyActionCode,
   getAuth,
   createUserWithEmailAndPassword,
   sendEmailVerification,
@@ -41,6 +42,19 @@ const esperarPersistencia = async () => {
   await persistenceReady
 }
 
+// A URL vem do .env.local, mas o fallback usa o domínio atual do site. -BY yuma
+const obterUrlAcaoEmail = () => {
+  const urlConfigurada = import.meta.env.VITE_EMAIL_ACTION_URL?.trim()
+  const urlPadrao = `${import.meta.env.BASE_URL || '/'}verificar`
+
+  return new URL(urlConfigurada || urlPadrao, window.location.origin).href
+}
+
+const configuracaoAcaoEmail = () => ({
+  url: obterUrlAcaoEmail(),
+  handleCodeInApp: true,
+})
+
 export const cadastrar = async (email, senha, nome) => {
   await esperarPersistencia()
   const { user } = await createUserWithEmailAndPassword(auth, email, senha)
@@ -49,7 +63,7 @@ export const cadastrar = async (email, senha, nome) => {
     await updateProfile(user, { displayName: nome })
   }
 
-  await sendEmailVerification(user)
+  await sendEmailVerification(user, configuracaoAcaoEmail())
   await signOut(auth)
   return user
 }
@@ -69,6 +83,11 @@ export const entrar = async (email, senha) => {
   return user
 }
 
+export const concluirVerificacaoEmail = async (codigo) => {
+  await esperarPersistencia()
+  await applyActionCode(auth, codigo)
+}
+
 export const reenviarVerificacao = async (email, senha) => {
   await esperarPersistencia()
   const { user } = await signInWithEmailAndPassword(auth, email, senha)
@@ -81,7 +100,7 @@ export const reenviarVerificacao = async (email, senha) => {
     throw error
   }
 
-  await sendEmailVerification(user)
+  await sendEmailVerification(user, configuracaoAcaoEmail())
   await signOut(auth)
 }
 
@@ -104,6 +123,8 @@ export const traduzirErroFirebase = (error) => {
     'auth/email-already-in-use': 'Este e-mail já está cadastrado.',
     'auth/email-already-verified': 'Este e-mail já está verificado.',
     'auth/email-not-verified': 'Verifique seu e-mail antes de entrar.',
+    'auth/expired-action-code': 'Este link expirou. Solicite um novo e-mail.',
+    'auth/invalid-action-code': 'Este link é inválido ou já foi usado.',
     'auth/configuration-not-found': 'Ative o provedor E-mail/senha no Console do Firebase.',
     'auth/invalid-email': 'Informe um e-mail válido.',
     'auth/invalid-credential': 'E-mail ou senha incorretos.',
