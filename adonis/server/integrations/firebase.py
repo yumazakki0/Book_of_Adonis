@@ -50,7 +50,7 @@ class FirebaseAuthVerifier:
     async def verify(self, token: str) -> FirebaseUser:
         try:
             app = get_firebase_app(self.settings)
-            decoded = auth.verify_id_token(token, app=app, check_revoked=True)
+            decoded = auth.verify_id_token(token, app=app, check_revoked=False)
             return FirebaseUser(
                 uid=decoded["uid"],
                 email=decoded.get("email"),
