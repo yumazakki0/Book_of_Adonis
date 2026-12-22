@@ -93,13 +93,14 @@ async def health() -> dict:
 
 
 static_dir = settings.get_static_dir()
-static_dir.mkdir(parents=True, exist_ok=True)
 if settings.avatar_storage == "local":
     settings.avatar_local_dir.mkdir(parents=True, exist_ok=True)
 
 
 def static_file(name: str) -> FileResponse:
     path = static_dir / name
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Página não encontrada.")
     return FileResponse(path)
 
 
@@ -124,4 +125,5 @@ if settings.avatar_storage == "local":
         StaticFiles(directory=settings.avatar_local_dir),
         name="avatars",
     )
-app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
+if static_dir.is_dir():
+    app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
