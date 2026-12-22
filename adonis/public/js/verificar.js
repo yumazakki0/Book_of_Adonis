@@ -7,7 +7,11 @@ const title = document.querySelector('#verify-title')
 const message = document.querySelector('#verify-message')
 const loginLink = document.querySelector('#verify-login')
 const params = new URLSearchParams(window.location.search)
-const mode = params.get('mode')
+const actionLink = params.get('link')
+const actionLinkParams = actionLink
+  ? new URL(actionLink, window.location.origin).searchParams
+  : null
+const mode = params.get('mode') || actionLinkParams?.get('mode')
 const code = params.get('oobCode')
 
 const mostrarMensagem = (texto, ok = false) => {
@@ -15,7 +19,7 @@ const mostrarMensagem = (texto, ok = false) => {
   message.classList.toggle('is-ok', ok)
 }
 
-// O Firebase envia mode e oobCode; sem eles, o link não é uma verificação. -BY yuma
+// O Firebase envia mode e oobCode; o link do template também pode trazê-los em link. -BY yuma
 const verificar = async () => {
   if (mode !== 'verifyEmail' || !code) {
     title.textContent = 'Link inválido'
