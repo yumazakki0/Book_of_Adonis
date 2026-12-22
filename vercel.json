@@ -4,9 +4,18 @@
   "outputDirectory": "adonis/dist",
   "framework": "vite",
   "env": {
-    "VITE_EMAIL_ACTION_URL": "https://adonis-book.firebaseapp.com/verificar?verified=1"
+    "VITE_EMAIL_ACTION_URL": "https://adonis-book.firebaseapp.com/verificar?verified=1",
+    "STATIC_DIR": "adonis/public",
+    "PROFILE_STORAGE": "firestore",
+    "AVATAR_STORAGE": "firebase",
+    "FIREBASE_PROJECT_ID": "adonis-book",
+    "FIREBASE_STORAGE_BUCKET": "adonis-book.firebasestorage.app"
   },
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
     {
       "source": "/login",
       "destination": "/login.html"

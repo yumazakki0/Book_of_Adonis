@@ -94,7 +94,8 @@ async def health() -> dict:
 
 static_dir = settings.get_static_dir()
 static_dir.mkdir(parents=True, exist_ok=True)
-settings.avatar_local_dir.mkdir(parents=True, exist_ok=True)
+if settings.avatar_storage == "local":
+    settings.avatar_local_dir.mkdir(parents=True, exist_ok=True)
 
 
 def static_file(name: str) -> FileResponse:
@@ -117,9 +118,10 @@ async def profile_page() -> FileResponse:
     return static_file("profile.html")
 
 
-app.mount(
-    "/avatars",
-    StaticFiles(directory=settings.avatar_local_dir),
-    name="avatars",
-)
+if settings.avatar_storage == "local":
+    app.mount(
+        "/avatars",
+        StaticFiles(directory=settings.avatar_local_dir),
+        name="avatars",
+    )
 app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
