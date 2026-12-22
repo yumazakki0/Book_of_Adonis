@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "env": {
-    "VITE_EMAIL_ACTION_URL": "https://bookadonis.vercel.app/verificar"
+    "VITE_EMAIL_ACTION_URL": "https://adonis-book.firebaseapp.com/verificar?verified=1"
   },
   "rewrites": [
     {

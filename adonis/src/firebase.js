@@ -52,7 +52,7 @@ const obterUrlAcaoEmail = () => {
 
 const configuracaoAcaoEmail = () => ({
   url: obterUrlAcaoEmail(),
-  handleCodeInApp: true,
+  handleCodeInApp: false,
 })
 
 export const cadastrar = async (email, senha, nome) => {

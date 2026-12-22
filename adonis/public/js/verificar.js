@@ -7,20 +7,24 @@ const title = document.querySelector('#verify-title')
 const message = document.querySelector('#verify-message')
 const loginLink = document.querySelector('#verify-login')
 const params = new URLSearchParams(window.location.search)
-const actionLink = params.get('link')
-const actionLinkParams = actionLink
-  ? new URL(actionLink, window.location.origin).searchParams
-  : null
-const mode = params.get('mode') || actionLinkParams?.get('mode')
+const mode = params.get('mode')
 const code = params.get('oobCode')
+const verified = params.get('verified') === '1'
 
 const mostrarMensagem = (texto, ok = false) => {
   message.textContent = texto
   message.classList.toggle('is-ok', ok)
 }
 
-// O Firebase envia mode e oobCode; o link do template também pode trazê-los em link. -BY yuma
+// O handler padrão verifica o código e volta para esta página com verified=1. -BY yuma
 const verificar = async () => {
+  if (verified) {
+    title.textContent = 'E-mail confirmado'
+    mostrarMensagem('Pronto! Seu e-mail foi verificado. Agora você pode entrar.', true)
+    loginLink.hidden = false
+    return
+  }
+
   if (mode !== 'verifyEmail' || !code) {
     title.textContent = 'Link inválido'
     mostrarMensagem('Este link não contém uma verificação válida.')

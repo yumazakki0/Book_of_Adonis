@@ -28,6 +28,6 @@
 
 ## Verificação de e-mail personalizada
 1. Copie `adonis/.env.local.example` para `adonis/.env.local` e preencha o Firebase.
-2. `VITE_EMAIL_ACTION_URL` pode apontar para a URL pública da verificação. Se ficar vazio, o Vite usa o domínio atual + `/verificar`.
+2. `VITE_EMAIL_ACTION_URL` aponta para a página de retorno após a verificação. Se ficar vazio, o Vite usa o domínio atual + `/verificar`.
 3. No Firebase Console, adicione o domínio usado ao `Authentication > Settings > Authorized domains`.
 4. Execute `cd adonis && npm run build` antes de publicar.
