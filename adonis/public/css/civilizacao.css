@@ -32,7 +32,7 @@
 .civ-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;grid-template-areas:"data loc" "data hist" "cult more"}
 .civ-card{border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;background:rgba(4,22,66,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:left}
 .civ-card h2{margin:0 0 .6rem;font:400 .7rem var(--font-title);letter-spacing:.16em;text-transform:uppercase;color:var(--c-glow)}
-.civ-card p{margin:0;font-size:.88rem;line-height:1.65;color:#cfd8e8;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.civ-card p{margin:0;font-size:.88rem;line-height:1.65;color:#cfd8e8;display:-webkit-box;-webkit-line-clamp:7;line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .civ-data{grid-area:data}
 .civ-loc{grid-area:loc}
 .civ-hist{grid-area:hist}
