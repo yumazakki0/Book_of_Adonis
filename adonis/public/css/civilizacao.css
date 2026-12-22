@@ -1,0 +1,73 @@
+/* ==========================================================================
+   ADONIS – civilizacao.css  (carregue depois do style.css)
+   Páginas de civilização: fundo em vídeo/imagem, imagem vertical à esquerda
+   (no celular fica por cima), cartões de informação e janela "Ver mais".
+   ========================================================================== */
+
+/* ---------- Fundo (imagem e/ou vídeo) ---------- */
+.civ-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(160deg,var(--c-deep),var(--c-ink))}
+.civ-bg img,.civ-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.civ-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,22,66,.55),rgba(25,25,46,.86));pointer-events:none}
+
+/* ---------- Página ---------- */
+.civ-page{position:relative;z-index:1;min-height:100svh;padding:1.25rem 1rem 3rem}
+.civ-wrap{width:min(100%,1180px);margin-inline:auto}
+.civ-layout{display:grid;grid-template-columns:minmax(220px,32%) 1fr;gap:20px;align-items:start}
+.civ-info{min-width:0;display:flex;flex-direction:column;gap:14px}
+
+/* ---------- Imagem vertical (segunda imagem) ---------- */
+.civ-img{margin:0;aspect-ratio:2/3;position:sticky;top:1rem;border-radius:14px;overflow:hidden;border:1px solid var(--c-line);background:linear-gradient(160deg,#0a2a63,var(--c-deep))}
+.civ-img img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ---------- Cabeçalho ---------- */
+.civ-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.25rem}
+.civ-symbol{width:76px;height:76px;object-fit:contain;flex:none}
+.civ-titles{flex:1;min-width:210px}
+.civ-titles h1{margin:0;font:700 clamp(1.15rem,3.2vw,2rem) var(--font-title);letter-spacing:.08em;text-transform:uppercase;color:var(--c-text)}
+.civ-place{margin:.45rem 0 0;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c-glow)}
+.civ-sub{margin:.35rem 0 0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c-muted)}
+.civ-badge{background:#12302b;color:#8fe3c6;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- Cartões ---------- */
+.civ-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;grid-template-areas:"data loc" "data hist" "cult more"}
+.civ-card{border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;background:rgba(4,22,66,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:left}
+.civ-card h2{margin:0 0 .6rem;font:400 .7rem var(--font-title);letter-spacing:.16em;text-transform:uppercase;color:var(--c-glow)}
+.civ-card p{margin:0;font-size:.88rem;line-height:1.65;color:#cfd8e8;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.civ-data{grid-area:data}
+.civ-loc{grid-area:loc}
+.civ-hist{grid-area:hist}
+.civ-cult{grid-area:cult}
+.civ-more{grid-area:more;display:flex;align-items:flex-end;justify-content:flex-end}
+.civ-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(110,231,208,.15)}
+.civ-row:first-of-type{padding-top:0}
+.civ-row:last-child{border-bottom:0;padding-bottom:0}
+.civ-icon{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--c-glow);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.civ-k{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted);margin-bottom:2px}
+.civ-v{display:block;font-weight:500;font-size:.9rem;line-height:1.35;color:var(--c-text)}
+
+/* ---------- Botões de navegação (os mesmos dos personagens) ---------- */
+.civ-page .char-page__nav{margin-top:.5rem}
+.civ-page .char-page__nav .btn{margin-top:0}
+
+/* ---------- Janela "Ver mais" ---------- */
+.civ-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,8,24,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.civ-modal[hidden]{display:none}
+.civ-modal__box{width:min(840px,100%);max-height:calc(100svh - 2rem);display:flex;flex-direction:column;border:1px solid var(--c-line);border-radius:var(--radius);background:linear-gradient(160deg,var(--c-deep),var(--c-ink));padding:1.1rem;text-align:left}
+.civ-modal__top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.9rem}
+.civ-modal__top strong{display:block;font:700 1.05rem var(--font-title);letter-spacing:.08em;text-transform:uppercase;color:var(--c-text)}
+.civ-modal__top span{display:block;margin-top:.35rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c-muted)}
+.civ-modal .tabs{justify-content:flex-start;margin-bottom:1rem}
+.civ-modal__body{overflow:auto;padding-right:.35rem}
+.civ-tab[hidden]{display:none}
+.civ-tab p{margin:0 0 1rem;line-height:1.75;color:#cfd8e8;font-size:.95rem}
+.civ-tab dl{margin:0;display:grid;gap:14px}
+.civ-tab dt{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted);margin-bottom:2px}
+.civ-tab dd{margin:0;font-weight:500;color:var(--c-text);line-height:1.5}
+
+/* ---------- Celular: a imagem passa para cima ---------- */
+@media (max-width:900px){
+  .civ-layout{grid-template-columns:1fr}
+  .civ-img{position:static;width:min(100%,280px);margin:0 auto}
+  .civ-grid{grid-template-columns:1fr;grid-template-areas:"data" "loc" "hist" "cult" "more"}
+  .civ-more .btn{width:100%}
+}
