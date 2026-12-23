@@ -438,3 +438,12 @@ p { margin: 0 0 1em; }
 /* Página do personagem */
 .char-page__photo img.is-missing { display: none; }
 .char-page__nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+.sectionp{
+position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(4, 22, 66, .35), var(--c-dark) 98%),
+    var(--img-hero) center / cover no-repeat,
+    radial-gradient(ellipse at 50% 30%, #0b5b66 0%, var(--c-navy) 45%, var(--c-dark) 100%);
+
+}
