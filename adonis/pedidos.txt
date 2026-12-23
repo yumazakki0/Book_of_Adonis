@@ -13,15 +13,39 @@ yuma:
     Os usuarios ficam salvos no firebase do google vou criar um painel de balanço para a gente conseguir ver os usuarios pelo site mesmo.
     As minhas aplicações já tem uma crpitografica basica e tanto que vc nem consegue achar no codigo base por isso irei fazer o painel e implementar Ponta a ponta para melhorar a segurança
   -consigo fazer um front pra verificaçao e deixa o email que chega bonito?
-    Consegue sim pae, vou reutilizar um que eu já tenho (para fins de teste da cripto) e disponibilizar no codigo assim que vc terminar de mexer vou upar no firebase
+    Consegue sim pae, porém somente dps da aquisição do dominio tlgd. (politicas contra spamcode) vou reutilizar um que eu já tenho (para fins de teste da cripto) e disponibilizar no codigo assim que vc terminar de mexer vou upar no firebase
 
--umas pergunta: 
- ✦ o livro terá versão digital ou somente fisico (kindle tbm e considerado fisico na minha visão)
+  -umas pergunta: 
+ ✦ o livro terá versão digital ou somente fisico? (kindle tbm e considerado fisico na minha visão)
  ✦ Os usuarios poderão interagir entre si, sesssão de comentarios e make-to-perfil como uma rede de apoiadores.
  ✦ Em relação aos dados coletados, vc quer ver todos pelo dashboard?
  ✦ O sistema de compras vai ser somente pelo amazon?
  ✦ A nicoly tem um modelo abstrato escrito de como ela quer esse site ou apenas pequenas aplicações que vc muda com ela?
 
-estou fazendo alguns modelos de site para nosso portifolio digital tbm e o servidor do discord será focado em pegar gente e promoção.
+  estou fazendo alguns modelos de site para nosso portifolio digital tbm e o servidor do discord será focado em pegar gente e promoção.
 
-Vou criar um notion para a gente facilitar a comunicação. - BY yuma
+  Vou criar um notion para a gente facilitar a comunicação. - BY yuma
+
+  Modernização ampla concluída.
+
+  Backend Node removido e substituído por FastAPI em Python, com rotas, dependências, serviços, modelos, repositórios e integrações Firebase separadas.
+  Firebase Authentication mantido via ID tokens; perfil protegido por Bearer token.
+  Persistência SQLite local e Firestore em produção.
+  Upload de avatar com limite de 2 MB, tipos permitidos e validação de assinatura da imagem.
+
+  Área /profile criada com nome, biografia, foto, avatar, tema, cor, densidade, notificações, privacidade e acessibilidade.
+  Preferências persistidas no backend e aplicadas rapidamente via localStorage. 
+
+  Interface modernizada: temas, alto contraste, texto maior, redução de movimento, animações sutis, estados de carregamento e feedback.
+  JavaScript compartilhado convertido para módulos Vite em todas as páginas. (feito com ia pq ñ manjo de UI/UX)
+
+  HTML inválido corrigido e assets ausentes substituídos por imagens existentes. (pois estava dando callback errado no meu python)
+
+  Dependências Node do backend removidas; requirements.txt, scripts npm, .env.example e documentação atualizados.
+  Testes criados para autenticação, perfil, preferências, upload e validações.
+
+
+  ñ fiz o notion volto essa parte da mordenização gastou muito do meu tempo logo 
+  a codar só quinta ou sexta (tenho que bater minha segunda meta da semana ksssksksk) - yuma
+
+test de git
