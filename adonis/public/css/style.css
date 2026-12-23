@@ -31,9 +31,9 @@
 
   /* Imagens de fundo: coloque os arquivos em /public/img e mude aqui. -by yuma */
   --img-hero:    url("../img/civilizacoes/central-arte.jpeg");
-  --img-livro:   url("../img/civilizacoes/central-arte.jpg.jpeg");
-  --img-mundo:   url("../img/civilizacoes/central-arte.jpeg");
-  --img-chars:   url("../img/civilizacoes/central-arte.jpg.jpeg");
+  --img-livro:   url("");
+  --img-mundo:   url("");
+  --img-chars:   url("");
 
   --font-title: "Syncopate", "Arial Black", sans-serif;
   --font-body: "Outfit", "Segoe UI", system-ui, sans-serif;
