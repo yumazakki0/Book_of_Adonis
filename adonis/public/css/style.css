@@ -442,8 +442,7 @@ p { margin: 0 0 1em; }
 .sectionp {
 position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(4, 22, 66, .35), var(--c-dark) 98%),
-    var(--img-hero) center / cover no-repeat,
+    linear-gradient(180deg, rgba(4, 22, 66, .35), var(--c-dark) 98%) center / cover no-repeat,
     radial-gradient(ellipse at 50% 30%, #0b5b66 0%, var(--c-navy) 45%, var(--c-dark) 100%);
 
 }
