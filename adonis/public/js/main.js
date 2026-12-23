@@ -195,7 +195,6 @@ $$('[data-fx="constellation"]').forEach((section) => {
     const ctx = fxCanvas.getContext('2d');
     if (!ctx) return;
     const QUANTIDADE = 45;      // quantos vagalumes
-    const RESPEITAR_MOVIMENTO_REDUZIDO = true;
 
     let w = 0, h = 0;
     const flies = [];
@@ -241,13 +240,8 @@ $$('[data-fx="constellation"]').forEach((section) => {
       }
     };
 
-    if (RESPEITAR_MOVIMENTO_REDUZIDO && reduceMotion) {
-      frame(false);
-      window.addEventListener('resize', () => frame(false));
-    } else {
-      const loop = () => { frame(true); requestAnimationFrame(loop); };
-      requestAnimationFrame(loop);
-    }
+    const loop = () => { frame(true); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
   }
 
   /* Entrada suave: só anima o que entra na tela e respeita o sistema. -BY yuma */
