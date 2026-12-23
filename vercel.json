@@ -3,6 +3,11 @@
   "buildCommand": "cd adonis && npm run build",
   "outputDirectory": "adonis/dist",
   "framework": "vite",
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "adonis/public/**/*"
+    }
+  },
   "env": {
     "VITE_EMAIL_ACTION_URL": "https://adonis-book.firebaseapp.com/verificar?verified=1",
     "STATIC_DIR": "adonis/public",
